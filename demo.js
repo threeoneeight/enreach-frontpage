@@ -2,14 +2,14 @@
 (function () {
   var ENDPOINT = "https://formsubmit.co/ajax/coen.rice@enreach.com";
   var TEXT = {
-    nl: { required: "Vul dit veld in.", email: "Vul een geldig e-mailadres in, zoals naam@bedrijf.nl.", phone: "Vul een geldig telefoonnummer in.", send: "Verstuur aanvraag", sending: "Bezig met versturen…", failed: "Je aanvraag is niet verstuurd. Probeer het opnieuw of neem contact op via de chat.", done: "Bedankt, {naam}. We nemen contact met je op via {email} of {telefoon}." },
-    en: { required: "Fill in this field.", email: "Enter a valid email address, such as name@company.com.", phone: "Enter a valid phone number.", send: "Send request", sending: "Sending…", failed: "Your request was not sent. Try again or contact us through the chat.", done: "Thank you, {naam}. We will contact you at {email} or {telefoon}." },
-    es: { required: "Rellena este campo.", email: "Introduce un correo válido, como nombre@empresa.es.", phone: "Introduce un número de teléfono válido.", send: "Enviar solicitud", sending: "Enviando…", failed: "Tu solicitud no se ha enviado. Inténtalo de nuevo o contáctanos por el chat.", done: "Gracias, {naam}. Nos pondremos en contacto contigo en {email} o {telefoon}." },
-    de: { required: "Füllen Sie dieses Feld aus.", email: "Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.", phone: "Geben Sie eine gültige Telefonnummer ein.", send: "Anfrage senden", sending: "Wird gesendet…", failed: "Ihre Anfrage wurde nicht gesendet. Versuchen Sie es erneut oder kontaktieren Sie uns im Chat.", done: "Vielen Dank, {naam}. Wir melden uns bei Ihnen unter {email} oder {telefoon}." },
-    fr: { required: "Remplissez ce champ.", email: "Saisissez une adresse e-mail valide, comme nom@entreprise.fr.", phone: "Saisissez un numéro de téléphone valide.", send: "Envoyer la demande", sending: "Envoi en cours…", failed: "Votre demande n'a pas été envoyée. Réessayez ou contactez-nous via le chat.", done: "Merci, {naam}. Nous vous contacterons à {email} ou au {telefoon}." }
+    nl: { slow: "Het versturen duurt wat langer dan normaal. Houd dit venster open.", required: "Vul dit veld in.", email: "Vul een geldig e-mailadres in, zoals naam@bedrijf.nl.", phone: "Vul een geldig telefoonnummer in.", send: "Verstuur aanvraag", sending: "Bezig met versturen…", failed: "Je aanvraag is niet verstuurd. Probeer het opnieuw of neem contact op via de chat.", done: "Bedankt, {naam}. We nemen contact met je op via {email} of {telefoon}." },
+    en: { slow: "Sending is taking longer than usual. Keep this window open.", required: "Fill in this field.", email: "Enter a valid email address, such as name@company.com.", phone: "Enter a valid phone number.", send: "Send request", sending: "Sending…", failed: "Your request was not sent. Try again or contact us through the chat.", done: "Thank you, {naam}. We will contact you at {email} or {telefoon}." },
+    es: { slow: "El envío tarda más de lo normal. Mantén esta ventana abierta.", required: "Rellena este campo.", email: "Introduce un correo válido, como nombre@empresa.es.", phone: "Introduce un número de teléfono válido.", send: "Enviar solicitud", sending: "Enviando…", failed: "Tu solicitud no se ha enviado. Inténtalo de nuevo o contáctanos por el chat.", done: "Gracias, {naam}. Nos pondremos en contacto contigo en {email} o {telefoon}." },
+    de: { slow: "Das Senden dauert länger als üblich. Lassen Sie dieses Fenster geöffnet.", required: "Füllen Sie dieses Feld aus.", email: "Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.", phone: "Geben Sie eine gültige Telefonnummer ein.", send: "Anfrage senden", sending: "Wird gesendet…", failed: "Ihre Anfrage wurde nicht gesendet. Versuchen Sie es erneut oder kontaktieren Sie uns im Chat.", done: "Vielen Dank, {naam}. Wir melden uns bei Ihnen unter {email} oder {telefoon}." },
+    fr: { slow: "L'envoi prend plus de temps que d'habitude. Gardez cette fenêtre ouverte.", required: "Remplissez ce champ.", email: "Saisissez une adresse e-mail valide, comme nom@entreprise.fr.", phone: "Saisissez un numéro de téléphone valide.", send: "Envoyer la demande", sending: "Envoi en cours…", failed: "Votre demande n'a pas été envoyée. Réessayez ou contactez-nous via le chat.", done: "Merci, {naam}. Nous vous contacterons à {email} ou au {telefoon}." }
   }[LANG];
   var modal = document.getElementById("demo"), form = document.getElementById("demo-form"), done = document.getElementById("demo-done");
-  var submit = form.querySelector("[type=submit]"), alertBox = document.getElementById("demo-error");
+  var submit = form.querySelector("[type=submit]"), alertBox = document.getElementById("demo-error"), wait = document.getElementById("demo-wait");
   var fields = form.querySelectorAll("input:not([name=_honey]), textarea"), sending = false;
   submit.textContent = TEXT.send;
 
@@ -53,6 +53,7 @@
     submit.disabled = true;
     submit.textContent = TEXT.sending;
     alertBox.hidden = true;
+    var slow = setTimeout(function () { wait.textContent = TEXT.slow; }, 6000);
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -73,6 +74,8 @@
       alertBox.textContent = TEXT.failed;
       alertBox.hidden = false;
     }).then(function () {
+      clearTimeout(slow);
+      wait.textContent = "";
       sending = false;
       submit.disabled = false;
       submit.textContent = TEXT.send;

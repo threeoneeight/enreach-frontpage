@@ -179,6 +179,7 @@ dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: non
 .failed { background: #ffeee9; color: #8f1d16; padding: 12px 16px; border-radius: 11px; font-size: 16px; }
 #demo-form .cta { justify-self: start; margin-top: 4px; }
 .cta:disabled { background: #8f7fa8; cursor: progress; }
+#demo-wait:empty { display: none; }
 .small { font-size: 14.5px; color: var(--grey); }
 #demo-done .cta { margin-top: 28px; }
 .ok { width: 60px; padding: 13px; margin-bottom: 18px; border-radius: 50%; background: var(--violet); fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -318,6 +319,7 @@ dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: non
     <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="failed wide" id="demo-error" role="alert" hidden></p>
     <button type="submit" class="cta">Verstuur aanvraag</button>
+    <p class="small wide" id="demo-wait" role="status"></p>
     <p class="small wide"><span data-i18n="via">Je aanvraag wordt verstuurd via FormSubmit.</span> <a href="https://www.enreach.com/nl-nl/privacy-statement" target="_blank" rel="noopener" data-i18n="privacy">Privacy Statement</a></p>
   </form>
   <div id="demo-done" hidden>
@@ -704,6 +706,6 @@ sites.addEventListener("keydown", function (e) {
 });
 </script>
 <script src="voorbeelden.js?v=4"></script>
-<script src="demo.js?v=1"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>
