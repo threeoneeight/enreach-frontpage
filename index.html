@@ -65,6 +65,14 @@ button { font: inherit; cursor: pointer; border: 0; }
 .cta { display: inline-block; margin-top: auto; background: var(--purple); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: var(--bubble); }
 .cta:hover { background: #6400b5; }
 
+.examples { padding-block: clamp(64px, 8vw, 104px); }
+.vnote { margin-top: 14px; color: var(--grey); }
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); margin-top: 40px; }
+.videos figure { margin: 0; min-width: 0; }
+.videos video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--purple); border-radius: 18px; }
+.videos h3 { margin-top: 18px; font-size: 21px; line-height: 1.3; color: var(--purple); }
+.videos figcaption p { margin-top: 4px; color: var(--grey); font-size: 17px; }
+
 .note { background: #ebe5ff; padding-block: 28px; font-size: 16px; }
 .note .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
 .note p { flex: 1 1 420px; max-width: 46em; }
@@ -97,6 +105,8 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
 .toast.on { visibility: visible; opacity: 1; }
 
 @media (max-width: 760px) {
+  .videos { grid-template-columns: repeat(3, 82%); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
+  .videos figure { scroll-snap-align: start; }
   nav { display: none; }
   .topic { grid-template-columns: 1fr; gap: 8px; }
   .reach dl { grid-template-columns: 1fr; }
@@ -150,6 +160,31 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
       <div><dt data-i18n="phone">Telefoon</dt><dd class="main"><a href="tel:+31337115606" data-i18n="phoneNumber">033 711 5606</a></dd><dd data-i18n="phoneInfo">Je krijgt de assistent direct aan de lijn.</dd></div>
     </dl>
   </div></section>
+  <section class="examples" id="voorbeelden"><div class="wrap">
+    <h2 data-i18n="examples">Voorbeelden</h2>
+    <p class="vnote" data-i18n="vNote" hidden></p>
+    <div class="videos">
+      <figure>
+        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="videos/krijg-grip-op-klantvragen.jpg" aria-labelledby="v1">
+          <source src="videos/krijg-grip-op-klantvragen.mp4" type="video/mp4">
+        </video>
+        <figcaption><h3 id="v1" data-i18n="v1Title">Grip op klantvragen</h3><p data-i18n="v1Text">Een keuzemenu loopt vast, de AI-assistent regelt de terugbelnotitie.</p></figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="videos/krijg-grip-op-vragen-na-vijven.jpg" aria-labelledby="v2">
+          <source src="videos/krijg-grip-op-vragen-na-vijven.mp4" type="video/mp4">
+        </video>
+        <figcaption><h3 id="v2" data-i18n="v2Title">Vragen na vijven</h3><p data-i18n="v2Text">Ook na sluitingstijd komt een aanvraag bij het juiste team terecht.</p></figcaption>
+      </figure>
+      <figure>
+        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="videos/krijg-grip-op-elk-kanaal.jpg" aria-labelledby="v3">
+          <source src="videos/krijg-grip-op-elk-kanaal.mp4" type="video/mp4">
+        </video>
+        <figcaption><h3 id="v3" data-i18n="v3Title">Van chat naar WhatsApp</h3><p data-i18n="v3Text">De klant wisselt van kanaal en hoeft niets opnieuw uit te leggen.</p></figcaption>
+      </figure>
+    </div>
+  </div></section>
+
   <aside class="note"><div class="wrap">
     <p data-i18n="note">Vraag je in de chat om een terugbelverzoek of een afspraak, dan komt die direct bij ons team terecht. Op werkdagen tussen 09:00 en 17:00 kun je ook meteen een collega spreken.</p>
     <button type="button" data-reset data-i18n="restart">Begin een nieuw gesprek</button>
@@ -238,7 +273,15 @@ var T = {
   "homeText": "Get an answer right away. Our AI assistant is happy to help.",
   "homeCta": "Contact us",
   "homeVia": "Or continue via:",
-  "powered": "Powered by Enreach"
+  "powered": "Powered by Enreach",
+  "examples": "Examples",
+  "vNote": "The videos are in Dutch.",
+  "v1Title": "Get a grip on customer questions",
+  "v1Text": "A menu bot gets stuck, the AI assistant arranges the callback.",
+  "v2Title": "Questions after five",
+  "v2Text": "Even after closing time, a request reaches the right team.",
+  "v3Title": "From chat to WhatsApp",
+  "v3Text": "The customer switches channel and doesn't have to explain anything twice."
  },
  "es": {
   "title": "Asistente de IA de Enreach",
@@ -283,7 +326,15 @@ var T = {
   "homeText": "Respuesta inmediata a tu pregunta. Nuestro asistente de IA te ayuda con gusto.",
   "homeCta": "Contacta con nosotros",
   "homeVia": "O continúa por:",
-  "powered": "Con tecnología de Enreach"
+  "powered": "Con tecnología de Enreach",
+  "examples": "Ejemplos",
+  "vNote": "Los vídeos están en neerlandés.",
+  "v1Title": "Control sobre las preguntas de clientes",
+  "v1Text": "Un bot de menú se atasca; el asistente de IA gestiona la llamada.",
+  "v2Title": "Preguntas después de las cinco",
+  "v2Text": "También fuera de horario, la solicitud llega al equipo adecuado.",
+  "v3Title": "Del chat a WhatsApp",
+  "v3Text": "El cliente cambia de canal y no tiene que volver a explicar nada."
  },
  "de": {
   "title": "Enreach KI-Assistent",
@@ -328,7 +379,15 @@ var T = {
   "homeText": "Sofort Antwort auf Ihre Frage. Unser KI-Assistent hilft Ihnen gerne weiter.",
   "homeCta": "Kontaktieren Sie uns",
   "homeVia": "Oder weiter über:",
-  "powered": "Bereitgestellt von Enreach"
+  "powered": "Bereitgestellt von Enreach",
+  "examples": "Beispiele",
+  "vNote": "Die Videos sind auf Niederländisch.",
+  "v1Title": "Kundenfragen im Griff",
+  "v1Text": "Ein Menü-Bot bleibt stecken, der KI-Assistent veranlasst den Rückruf.",
+  "v2Title": "Fragen nach Feierabend",
+  "v2Text": "Auch nach Geschäftsschluss erreicht eine Anfrage das richtige Team.",
+  "v3Title": "Vom Chat zu WhatsApp",
+  "v3Text": "Der Kunde wechselt den Kanal und muss nichts noch einmal erklären."
  },
  "fr": {
   "title": "Assistant IA d'Enreach",
@@ -373,7 +432,15 @@ var T = {
   "homeText": "Une réponse immédiate à votre question. Notre assistant IA vous aide volontiers.",
   "homeCta": "Contactez-nous",
   "homeVia": "Ou continuez via :",
-  "powered": "Propulsé par Enreach"
+  "powered": "Propulsé par Enreach",
+  "examples": "Exemples",
+  "vNote": "Les vidéos sont en néerlandais.",
+  "v1Title": "Maîtriser les questions des clients",
+  "v1Text": "Un bot à menu se bloque, l'assistant IA organise le rappel.",
+  "v2Title": "Des questions après 17 heures",
+  "v2Text": "Même après la fermeture, la demande arrive à la bonne équipe.",
+  "v3Title": "Du chat à WhatsApp",
+  "v3Text": "Le client change de canal sans devoir tout réexpliquer."
  }
 };
 var LANG = (function () {
@@ -385,7 +452,7 @@ try { localStorage.setItem("enreach_lang", LANG); } catch (e) { /* opslag geblok
 document.documentElement.lang = LANG;
 document.querySelectorAll("[data-i18n]").forEach(function (el) {
   var text = T[LANG][el.dataset.i18n];
-  if (text) el.textContent = text;
+  if (text) { el.textContent = text; el.hidden = false; }
 });
 document.querySelectorAll("[data-lang]").forEach(function (a) {
   if (a.dataset.lang === LANG) {
@@ -504,6 +571,14 @@ document.querySelectorAll("[data-reset]").forEach(function (b) { b.addEventListe
 var dialog = document.getElementById("cookie-dialog");
 document.getElementById("cookies").addEventListener("click", function () { dialog.showModal(); });
 dialog.querySelector("[data-close]").addEventListener("click", function () { dialog.close(); });
+
+// Eén filmpje tegelijk.
+var videos = document.querySelectorAll(".videos video");
+videos.forEach(function (v) {
+  v.addEventListener("play", function () {
+    videos.forEach(function (other) { if (other !== v) other.pause(); });
+  });
+});
 
 // Taalmenu sluit bij klik ernaast en met Escape.
 var sites = document.querySelector(".sites");
