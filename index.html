@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Enreach AI-assistent</title>
+<title data-i18n="title">Enreach AI-assistent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -62,20 +62,13 @@ button { font: inherit; cursor: pointer; border: 0; }
 .reach dd.main a, .reach dd.main button { color: var(--violet); background: none; padding: 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .reach dd:last-child { color: var(--grey); font-size: 17px; }
 
-.more { padding-block: clamp(64px, 8vw, 104px); }
-.paths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px clamp(40px, 7vw, 104px); margin-top: 44px; }
-.path { display: flex; flex-direction: column; align-items: flex-start; }
-.path h3 { font-size: 24px; line-height: 1.25; color: var(--purple); }
-.path p { margin: 10px 0 24px; color: var(--grey); max-width: 30em; }
-.path p a { color: var(--purple); text-underline-offset: 4px; }
-.path p a:hover { color: var(--violet); }
 .cta { display: inline-block; margin-top: auto; background: var(--purple); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: var(--bubble); }
 .cta:hover { background: #6400b5; }
 
-.test { background: #ebe5ff; padding-block: 28px; font-size: 16px; }
-.test .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
-.test p { flex: 1 1 420px; max-width: 46em; }
-.test button, .plain { background: none; color: var(--purple); font-weight: 700; padding: 8px 0; text-decoration: underline; text-underline-offset: 5px; }
+.note { background: #ebe5ff; padding-block: 28px; font-size: 16px; }
+.note .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
+.note p { flex: 1 1 420px; max-width: 46em; }
+.note button, .plain { background: none; color: var(--purple); font-weight: 700; padding: 8px 0; text-decoration: underline; text-underline-offset: 5px; }
 
 footer { background: var(--purple); color: #fff; padding-block: 56px; }
 footer :focus-visible { outline-color: #fff; }
@@ -106,7 +99,7 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
 @media (max-width: 760px) {
   nav { display: none; }
   .topic { grid-template-columns: 1fr; gap: 8px; }
-  .reach dl, .paths { grid-template-columns: 1fr; }
+  .reach dl { grid-template-columns: 1fr; }
   .swoosh { right: -60%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
@@ -117,75 +110,49 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
   <svg class="swoosh" viewBox="10 22 110 98" aria-hidden="true"><path fill="currentColor" d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/></svg>
   <div class="wrap bar">
     <svg class="logo" viewBox="0 0 440 132" role="img" aria-label="Enreach"><g fill="#fff"><path d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/><path d="M180.6,70h-25.3c0.6,4.3,4,7.3,8.9,7.3c3.8,0,6.8-1.3,9.2-4c0.3-0.3,0.8-0.3,1.1,0l5.9,5.6 c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.6-9.5,6.9-16,6.9c-6.1,0-11-1.9-14.9-5.6c-4-3.8-5.9-8.7-5.9-14.9c0-6.1,1.8-11.1,5.4-15 c3.6-4,8.3-6,14-6c6.1,0,10.7,2,14,6.1c3.3,4,5,8.8,5,14.2l0,1.9C182.1,69.4,181.4,70,180.6,70z M155.9,62.4h14.2 c-0.2-3.3-2.9-5.9-6.7-5.9C159.2,56.5,156.6,58.9,155.9,62.4z"/><path d="M198,86.9H188c-0.4,0-0.8-0.3-0.8-0.8v-38c0-0.4,0.3-0.8,0.8-0.8h9.8c0.4,0,0.8,0.3,0.8,0.8 v2c2.6-2.5,5.7-3.7,9.4-3.7c9.8,0,16.1,6.5,16.1,17.5v22.2c0,0.4-0.3,0.8-0.8,0.8h-10c-0.4,0-0.8-0.3-0.8-0.8V64.8 c0-4.5-2.1-7.7-6.5-7.7c-4.8,0-7.3,3.4-7.3,10.1v19C198.7,86.6,198.4,86.9,198,86.9z"/><path d="M254,56.4c0,0.8-0.7,1.5-1.5,1.5h-0.3c-6.7,0-11,4.4-11,12.4v15.8c0,0.4-0.3,0.8-0.8,0.8 h-9.9c-0.4,0-0.8-0.3-0.8-0.8v-38c0-0.4,0.3-0.8,0.8-0.8h9.8c0.4,0,0.8,0.3,0.8,0.8v2.8c2.3-2.7,5.6-4.1,9.8-4.1 c0.9,0,1.7,0,2.3,0c0.4,0,0.7,0.3,0.7,0.8C254,49.3,254,54,254,56.4z"/><path d="M331.1,50v-1.9c0-0.4,0.3-0.8,0.8-0.8h10c0.4,0,0.8,0.3,0.8,0.8v38c0,0.4-0.3,0.8-0.8,0.8 h-10c-0.4,0-0.8-0.3-0.8-0.8V84c-3.1,2.5-6.7,3.8-11,3.8c-5.7,0-10.7-1.9-14.7-5.9s-6.1-8.9-6.1-14.8c0-5.9,2-10.8,6.1-14.8 c4-4,9-6,14.7-6C324.9,46.4,328.5,47.6,331.1,50z M328.3,74.1c1.9-2,2.8-4.4,2.8-7.2c0-5.5-4-9.8-10.1-9.8c-2.8,0-5.2,1-7,2.9 c-1.9,1.9-2.7,4.3-2.7,6.9c0,2.7,1,5.1,2.8,7.1c1.9,2,4.2,3.1,6.9,3.1C324,77.1,326.4,76.1,328.3,74.1z"/><path d="M384.5,78.4c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.8-9.6,7.3-16.5,7.3c-6,0-11-1.9-14.9-5.9 c-4-4-6-8.9-6-14.8c0-5.9,2-10.8,6-14.8c4-4,9-6,14.9-6c5.8,0,11,2.3,15.5,6.8c0.6,0.6,0.6,1.6,0,2.2l-6.1,5.9 c-0.3,0.3-0.8,0.3-1.1,0c-2.4-2.7-5-4-7.9-4c-5.5,0-9.6,4.1-9.6,9.9c0,5.8,4.1,9.9,9.6,9.9c3.3,0,6.2-1.5,8.7-4.5 c0.3-0.3,0.8-0.4,1.1-0.1L384.5,78.4z"/><path d="M401,86.9H391c-0.4,0-0.8-0.3-0.8-0.8V31.1c0-0.4,0.3-0.8,0.8-0.8h9.9 c0.4,0,0.8,0.3,0.8,0.8v18.5c2.3-2.2,5.4-3.2,9.2-3.2c9.8,0,16.1,6.5,16.1,17.5v22.2c0,0.4-0.3,0.8-0.8,0.8h-10 c-0.4,0-0.8-0.3-0.8-0.8V64.8c0-4.5-2.1-7.7-6.5-7.7c-4.8,0-7.3,3.4-7.3,10.1v19C401.7,86.6,401.4,86.9,401,86.9z"/><path d="M294,70h-25.3c0.6,4.3,4,7.3,8.9,7.3c3.8,0,6.8-1.3,9.2-4c0.3-0.3,0.8-0.3,1.1,0l5.9,5.6 c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.6-9.5,6.9-16,6.9c-6.1,0-11-1.9-14.9-5.6c-4-3.8-5.9-8.7-5.9-14.9c0-6.1,1.8-11.1,5.4-15 c3.6-4,8.3-6,14-6c6.1,0,10.7,2,14,6.1c3.3,4,5,8.8,5,14.2l0,1.9C295.5,69.4,294.9,70,294,70z M269.3,62.4h14.2 c-0.2-3.3-2.9-5.9-6.7-5.9C272.7,56.5,270,58.9,269.3,62.4z"/></g></svg>
-    <nav aria-label="Hoofdmenu"><a href="#vragen">Voorbeeldvragen</a><a href="#contact">Contact</a><a href="#meer">Over Enreach</a></nav>
+    <nav aria-label="Hoofdmenu"><a href="#vragen" data-i18n="navQuestions">Voorbeeldvragen</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
   </div>
   <div class="wrap pitch">
-    <h1>Stel je vraag, krijg direct antwoord</h1>
-    <p>De AI-assistent van Enreach beantwoordt vragen over onze telefonie, DialoX en AI-oplossingen. Heb je een collega nodig, dan regelt hij een terugbelverzoek of afspraak.</p>
-    <button class="start" type="button" data-open>Start gesprek</button>
+    <h1 data-i18n="h1">Stel je vraag, krijg direct antwoord</h1>
+    <p data-i18n="pitch">De AI-assistent van Enreach beantwoordt vragen over onze telefonie, DialoX en AI-oplossingen. Heb je een collega nodig, dan regelt hij een terugbelverzoek of afspraak.</p>
+    <button class="start" type="button" data-open data-i18n="start">Start gesprek</button>
   </div>
 </header>
 
 <main>
   <section class="wrap ask" id="vragen">
-    <h2>Waar kun je mee terecht?</h2>
-    <p>Klik op een vraag. De chat gaat open en de vraag staat voor je klaar.</p>
+    <h2 data-i18n="askTitle">Waar kun je mee terecht?</h2>
+    <p data-i18n="askIntro">Klik op een vraag. De chat gaat open en de vraag staat voor je klaar.</p>
     <div class="topics">
-      <div class="topic"><h3>Producten</h3><ul>
-        <li><button class="q" type="button">Wat doet Enreach?</button></li>
-        <li><button class="q" type="button">Wat kan de Smart Receptionist?</button></li>
-        <li><button class="q" type="button">Wat is Shomi?</button></li>
+      <div class="topic"><h3 data-i18n="topic1">Producten</h3><ul>
+        <li><button class="q" type="button" data-i18n="q1">Wat doet Enreach?</button></li>
+        <li><button class="q" type="button" data-i18n="q2">Wat kan de Smart Receptionist?</button></li>
+        <li><button class="q" type="button" data-i18n="q3">Wat is Shomi?</button></li>
       </ul></div>
-      <div class="topic"><h3>Hulp bij gebruik</h3><ul>
-        <li><button class="q" type="button">Hoe stel ik mijn voicemail in?</button></li>
-        <li><button class="q" type="button">Hoe koppel ik WhatsApp aan DialoX?</button></li>
-        <li><button class="q" type="button">Ik kan niet inloggen in de app</button></li>
+      <div class="topic"><h3 data-i18n="topic2">Hulp bij gebruik</h3><ul>
+        <li><button class="q" type="button" data-i18n="q4">Hoe stel ik mijn voicemail in?</button></li>
+        <li><button class="q" type="button" data-i18n="q5">Hoe koppel ik WhatsApp aan DialoX?</button></li>
+        <li><button class="q" type="button" data-i18n="q6">Ik kan niet inloggen in de app</button></li>
       </ul></div>
-      <div class="topic"><h3>Contact met een collega</h3><ul>
-        <li><button class="q" type="button">Kan iemand mij terugbellen over een factuur?</button></li>
-        <li><button class="q" type="button">Ik wil graag een demo inplannen</button></li>
-        <li><button class="q" type="button">Kan ik verder via WhatsApp?</button></li>
+      <div class="topic"><h3 data-i18n="topic3">Contact met een collega</h3><ul>
+        <li><button class="q" type="button" data-i18n="q7">Kan iemand mij terugbellen over een factuur?</button></li>
+        <li><button class="q" type="button" data-i18n="q8">Ik wil graag een demo inplannen</button></li>
+        <li><button class="q" type="button" data-i18n="q9">Kan ik verder via WhatsApp?</button></li>
       </ul></div>
     </div>
   </section>
 
   <section class="reach" id="contact"><div class="wrap">
-    <h2>Dezelfde assistent, drie manieren</h2>
+    <h2 data-i18n="reachTitle">Dezelfde assistent, drie manieren</h2>
     <dl>
-      <div><dt>Chat</dt><dd class="main"><button type="button" data-open>Start gesprek</button></dd><dd>Hier op de website, ook buiten kantooruren.</dd></div>
-      <div><dt>WhatsApp</dt><dd class="main"><a href="https://wa.me/31362090390" target="_blank" rel="noopener">036 209 0390</a></dd><dd>Handig als je een foto of document wilt sturen.</dd></div>
-      <div><dt>Telefoon</dt><dd class="main"><a href="tel:+31337115606">033 711 5606</a></dd><dd>Je krijgt de assistent direct aan de lijn.</dd></div>
+      <div><dt>Chat</dt><dd class="main"><button type="button" data-open data-i18n="start">Start gesprek</button></dd><dd data-i18n="chatInfo">Hier op de website, ook buiten kantooruren.</dd></div>
+      <div><dt>WhatsApp</dt><dd class="main"><a href="https://wa.me/31362090390" target="_blank" rel="noopener" data-i18n="waNumber">036 209 0390</a></dd><dd data-i18n="waInfo">Handig als je een foto of document wilt sturen.</dd></div>
+      <div><dt data-i18n="phone">Telefoon</dt><dd class="main"><a href="tel:+31337115606" data-i18n="phoneNumber">033 711 5606</a></dd><dd data-i18n="phoneInfo">Je krijgt de assistent direct aan de lijn.</dd></div>
     </dl>
   </div></section>
-  <section class="more" id="meer"><div class="wrap">
-    <h2>Meer van Enreach</h2>
-    <div class="paths">
-      <div class="path">
-        <h3>Producten</h3>
-        <p>Telefonie met <a href="https://www.enreach.com/nl-nl/zakelijke-telefonie/enreach-contact">Enreach Contact</a>, <a href="https://www.enreach.com/nl-nl/ict-en-werkplekbeheer">IT &amp; werkplekbeheer</a>, <a href="https://www.enreach.com/nl-nl/ict-en-werkplekbeheer/netwerkbeheer">netwerkbeheer &amp; security</a> en <a href="https://www.enreach.com/nl-nl/zakelijk-internet">zakelijk internet</a>.</p>
-        <a class="cta" href="https://www.enreach.com/nl-nl/">Bekijk onze producten</a>
-      </div>
-      <div class="path">
-        <h3>Partner worden</h3>
-        <p>Breid je dienstverlening uit met de telecom- en IT-oplossingen van Enreach.</p>
-        <a class="cta" href="https://www.enreach.com/nl-nl/partner-worden">Word partner</a>
-      </div>
-      <div class="path">
-        <h3>Resources</h3>
-        <p>Lees onze <a href="https://www.enreach.com/nl-nl/news-knowledge/blog">blogs</a> en <a href="https://www.enreach.com/nl-nl/news-knowledge/case">case studies</a>, of luister naar <a href="https://www.enreach.com/nl-nl/news-knowledge/de-enreach-podcast">De Enreach Podcast</a>.</p>
-        <a class="cta" href="https://www.enreach.com/nl-nl/news-knowledge/nieuws">Lees het laatste nieuws</a>
-      </div>
-      <div class="path">
-        <h3>Over ons</h3>
-        <p>Maak kennis met ons bedrijf, <a href="https://www.enreach.com/nl-nl/our-companies">onze Europese locaties</a> en <a href="https://www.enreach.com/en-en/careers">werken bij Enreach</a>.</p>
-        <a class="cta" href="https://www.enreach.com/nl-nl/about-us">Leer ons kennen</a>
-      </div>
-    </div>
-  </div></section>
-
-  <aside class="test" aria-label="Over deze testpagina"><div class="wrap">
-    <p>Dit is een testpagina met de live bot. Terugbelverzoeken en afspraken komen echt in de Inbox. Kies je op werkdagen tussen 09:00 en 17:00 voor een collega, dan wordt die echt opgeroepen.</p>
-    <button type="button" data-reset>Begin opnieuw als nieuwe bezoeker</button>
+  <aside class="note"><div class="wrap">
+    <p data-i18n="note">Vraag je in de chat om een terugbelverzoek of een afspraak, dan komt die direct bij ons team terecht. Op werkdagen tussen 09:00 en 17:00 kun je ook meteen een collega spreken.</p>
+    <button type="button" data-reset data-i18n="restart">Begin een nieuw gesprek</button>
   </div></aside>
 </main>
 
@@ -193,51 +160,275 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
   <div class="foot-top">
     <a href="https://www.enreach.com/nl-nl/" aria-label="Enreach home"><svg class="logo" viewBox="0 0 440 132" role="img" aria-label="Enreach"><g fill="#fff"><path d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/><path d="M180.6,70h-25.3c0.6,4.3,4,7.3,8.9,7.3c3.8,0,6.8-1.3,9.2-4c0.3-0.3,0.8-0.3,1.1,0l5.9,5.6 c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.6-9.5,6.9-16,6.9c-6.1,0-11-1.9-14.9-5.6c-4-3.8-5.9-8.7-5.9-14.9c0-6.1,1.8-11.1,5.4-15 c3.6-4,8.3-6,14-6c6.1,0,10.7,2,14,6.1c3.3,4,5,8.8,5,14.2l0,1.9C182.1,69.4,181.4,70,180.6,70z M155.9,62.4h14.2 c-0.2-3.3-2.9-5.9-6.7-5.9C159.2,56.5,156.6,58.9,155.9,62.4z"/><path d="M198,86.9H188c-0.4,0-0.8-0.3-0.8-0.8v-38c0-0.4,0.3-0.8,0.8-0.8h9.8c0.4,0,0.8,0.3,0.8,0.8 v2c2.6-2.5,5.7-3.7,9.4-3.7c9.8,0,16.1,6.5,16.1,17.5v22.2c0,0.4-0.3,0.8-0.8,0.8h-10c-0.4,0-0.8-0.3-0.8-0.8V64.8 c0-4.5-2.1-7.7-6.5-7.7c-4.8,0-7.3,3.4-7.3,10.1v19C198.7,86.6,198.4,86.9,198,86.9z"/><path d="M254,56.4c0,0.8-0.7,1.5-1.5,1.5h-0.3c-6.7,0-11,4.4-11,12.4v15.8c0,0.4-0.3,0.8-0.8,0.8 h-9.9c-0.4,0-0.8-0.3-0.8-0.8v-38c0-0.4,0.3-0.8,0.8-0.8h9.8c0.4,0,0.8,0.3,0.8,0.8v2.8c2.3-2.7,5.6-4.1,9.8-4.1 c0.9,0,1.7,0,2.3,0c0.4,0,0.7,0.3,0.7,0.8C254,49.3,254,54,254,56.4z"/><path d="M331.1,50v-1.9c0-0.4,0.3-0.8,0.8-0.8h10c0.4,0,0.8,0.3,0.8,0.8v38c0,0.4-0.3,0.8-0.8,0.8 h-10c-0.4,0-0.8-0.3-0.8-0.8V84c-3.1,2.5-6.7,3.8-11,3.8c-5.7,0-10.7-1.9-14.7-5.9s-6.1-8.9-6.1-14.8c0-5.9,2-10.8,6.1-14.8 c4-4,9-6,14.7-6C324.9,46.4,328.5,47.6,331.1,50z M328.3,74.1c1.9-2,2.8-4.4,2.8-7.2c0-5.5-4-9.8-10.1-9.8c-2.8,0-5.2,1-7,2.9 c-1.9,1.9-2.7,4.3-2.7,6.9c0,2.7,1,5.1,2.8,7.1c1.9,2,4.2,3.1,6.9,3.1C324,77.1,326.4,76.1,328.3,74.1z"/><path d="M384.5,78.4c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.8-9.6,7.3-16.5,7.3c-6,0-11-1.9-14.9-5.9 c-4-4-6-8.9-6-14.8c0-5.9,2-10.8,6-14.8c4-4,9-6,14.9-6c5.8,0,11,2.3,15.5,6.8c0.6,0.6,0.6,1.6,0,2.2l-6.1,5.9 c-0.3,0.3-0.8,0.3-1.1,0c-2.4-2.7-5-4-7.9-4c-5.5,0-9.6,4.1-9.6,9.9c0,5.8,4.1,9.9,9.6,9.9c3.3,0,6.2-1.5,8.7-4.5 c0.3-0.3,0.8-0.4,1.1-0.1L384.5,78.4z"/><path d="M401,86.9H391c-0.4,0-0.8-0.3-0.8-0.8V31.1c0-0.4,0.3-0.8,0.8-0.8h9.9 c0.4,0,0.8,0.3,0.8,0.8v18.5c2.3-2.2,5.4-3.2,9.2-3.2c9.8,0,16.1,6.5,16.1,17.5v22.2c0,0.4-0.3,0.8-0.8,0.8h-10 c-0.4,0-0.8-0.3-0.8-0.8V64.8c0-4.5-2.1-7.7-6.5-7.7c-4.8,0-7.3,3.4-7.3,10.1v19C401.7,86.6,401.4,86.9,401,86.9z"/><path d="M294,70h-25.3c0.6,4.3,4,7.3,8.9,7.3c3.8,0,6.8-1.3,9.2-4c0.3-0.3,0.8-0.3,1.1,0l5.9,5.6 c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.6-9.5,6.9-16,6.9c-6.1,0-11-1.9-14.9-5.6c-4-3.8-5.9-8.7-5.9-14.9c0-6.1,1.8-11.1,5.4-15 c3.6-4,8.3-6,14-6c6.1,0,10.7,2,14,6.1c3.3,4,5,8.8,5,14.2l0,1.9C295.5,69.4,294.9,70,294,70z M269.3,62.4h14.2 c-0.2-3.3-2.9-5.9-6.7-5.9C272.7,56.5,270,58.9,269.3,62.4z"/></g></svg></a>
     <details class="sites">
-      <summary aria-label="Kies je site: Netherlands"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 14.921 21.211 C 15.74 20.193 16.411 18.804 16.872 17.163 C 18.67 16.657 20.156 15.897 21.193 14.969 C 20.208 17.914 17.872 20.241 14.921 21.211 Z M 2.745 15.602 C 3.695 16.245 4.885 16.777 6.255 17.162 C 6.675 18.654 7.27 19.93 7.991 20.916 C 5.622 19.903 3.73 17.986 2.745 15.602 Z M 7.992 2.79 C 7.271 3.777 6.675 5.053 6.255 6.545 C 4.885 6.931 3.695 7.463 2.745 8.105 C 3.73 5.721 5.622 3.804 7.992 2.79 Z M 21.194 8.739 C 20.156 7.811 18.67 7.05 16.872 6.545 C 16.411 4.903 15.74 3.514 14.92 2.495 C 17.872 3.465 20.208 5.793 21.194 8.739 Z M 17.551 12.354 L 21.681 12.354 C 21.677 12.423 21.675 12.492 21.67 12.561 C 21.236 13.985 19.532 15.235 17.148 16.014 C 17.384 14.878 17.522 13.648 17.551 12.354 Z M 12.353 16.835 L 12.353 12.354 L 16.552 12.354 C 16.516 13.765 16.335 15.109 16.036 16.326 C 14.902 16.605 13.659 16.783 12.353 16.835 Z M 6.575 12.354 L 11.353 12.354 L 11.353 16.849 C 9.836 16.833 8.392 16.646 7.091 16.326 C 6.792 15.109 6.611 13.765 6.575 12.354 Z M 2.025 12.354 L 5.576 12.354 C 5.605 13.648 5.743 14.878 5.979 16.013 C 4.331 15.475 3.005 14.712 2.198 13.822 C 2.101 13.345 2.051 12.853 2.025 12.354 Z M 5.576 11.354 L 2.025 11.354 C 2.051 10.855 2.101 10.363 2.198 9.886 C 3.004 8.996 4.331 8.233 5.979 7.694 C 5.743 8.83 5.605 10.06 5.576 11.354 Z M 11.353 6.858 L 11.353 11.354 L 6.575 11.354 C 6.611 9.943 6.792 8.599 7.091 7.382 C 8.392 7.062 9.836 6.874 11.353 6.858 Z M 16.552 11.354 L 12.353 11.354 L 12.353 6.873 C 13.659 6.925 14.902 7.103 16.036 7.381 C 16.335 8.599 16.516 9.943 16.552 11.354 Z M 21.681 11.354 L 17.551 11.354 C 17.522 10.06 17.384 8.83 17.148 7.694 C 19.532 8.473 21.236 9.723 21.67 11.147 C 21.675 11.215 21.677 11.285 21.681 11.354 Z M 15.723 6.269 C 14.673 6.051 13.541 5.916 12.353 5.874 L 12.353 2.026 C 12.565 2.036 12.777 2.047 12.985 2.071 C 14.109 2.778 15.078 4.293 15.723 6.269 Z M 9.981 2.184 C 10.428 2.097 10.887 2.049 11.353 2.026 L 11.353 5.858 C 9.953 5.872 8.624 6.016 7.404 6.269 C 8.018 4.389 8.926 2.931 9.981 2.184 Z M 7.404 17.438 C 8.624 17.692 9.953 17.836 11.353 17.849 L 11.353 21.681 C 10.887 21.657 10.427 21.609 9.98 21.523 C 8.926 20.775 8.018 19.318 7.404 17.438 Z M 12.987 21.636 C 12.778 21.66 12.566 21.67 12.353 21.681 L 12.353 17.834 C 13.541 17.792 14.673 17.657 15.723 17.439 C 15.078 19.413 14.11 20.927 12.987 21.636 Z M 11.853 0 C 5.317 0 0 5.318 0 11.854 C 0 18.389 5.317 23.706 11.853 23.706 C 18.389 23.706 23.706 18.389 23.706 11.854 C 23.706 5.318 18.389 0 11.853 0 Z"/></svg>Netherlands<svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 9 12 13.33 16.59 9 18 10.33 12 16 6 10.33z"/></svg></summary>
+      <summary><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 14.921 21.211 C 15.74 20.193 16.411 18.804 16.872 17.163 C 18.67 16.657 20.156 15.897 21.193 14.969 C 20.208 17.914 17.872 20.241 14.921 21.211 Z M 2.745 15.602 C 3.695 16.245 4.885 16.777 6.255 17.162 C 6.675 18.654 7.27 19.93 7.991 20.916 C 5.622 19.903 3.73 17.986 2.745 15.602 Z M 7.992 2.79 C 7.271 3.777 6.675 5.053 6.255 6.545 C 4.885 6.931 3.695 7.463 2.745 8.105 C 3.73 5.721 5.622 3.804 7.992 2.79 Z M 21.194 8.739 C 20.156 7.811 18.67 7.05 16.872 6.545 C 16.411 4.903 15.74 3.514 14.92 2.495 C 17.872 3.465 20.208 5.793 21.194 8.739 Z M 17.551 12.354 L 21.681 12.354 C 21.677 12.423 21.675 12.492 21.67 12.561 C 21.236 13.985 19.532 15.235 17.148 16.014 C 17.384 14.878 17.522 13.648 17.551 12.354 Z M 12.353 16.835 L 12.353 12.354 L 16.552 12.354 C 16.516 13.765 16.335 15.109 16.036 16.326 C 14.902 16.605 13.659 16.783 12.353 16.835 Z M 6.575 12.354 L 11.353 12.354 L 11.353 16.849 C 9.836 16.833 8.392 16.646 7.091 16.326 C 6.792 15.109 6.611 13.765 6.575 12.354 Z M 2.025 12.354 L 5.576 12.354 C 5.605 13.648 5.743 14.878 5.979 16.013 C 4.331 15.475 3.005 14.712 2.198 13.822 C 2.101 13.345 2.051 12.853 2.025 12.354 Z M 5.576 11.354 L 2.025 11.354 C 2.051 10.855 2.101 10.363 2.198 9.886 C 3.004 8.996 4.331 8.233 5.979 7.694 C 5.743 8.83 5.605 10.06 5.576 11.354 Z M 11.353 6.858 L 11.353 11.354 L 6.575 11.354 C 6.611 9.943 6.792 8.599 7.091 7.382 C 8.392 7.062 9.836 6.874 11.353 6.858 Z M 16.552 11.354 L 12.353 11.354 L 12.353 6.873 C 13.659 6.925 14.902 7.103 16.036 7.381 C 16.335 8.599 16.516 9.943 16.552 11.354 Z M 21.681 11.354 L 17.551 11.354 C 17.522 10.06 17.384 8.83 17.148 7.694 C 19.532 8.473 21.236 9.723 21.67 11.147 C 21.675 11.215 21.677 11.285 21.681 11.354 Z M 15.723 6.269 C 14.673 6.051 13.541 5.916 12.353 5.874 L 12.353 2.026 C 12.565 2.036 12.777 2.047 12.985 2.071 C 14.109 2.778 15.078 4.293 15.723 6.269 Z M 9.981 2.184 C 10.428 2.097 10.887 2.049 11.353 2.026 L 11.353 5.858 C 9.953 5.872 8.624 6.016 7.404 6.269 C 8.018 4.389 8.926 2.931 9.981 2.184 Z M 7.404 17.438 C 8.624 17.692 9.953 17.836 11.353 17.849 L 11.353 21.681 C 10.887 21.657 10.427 21.609 9.98 21.523 C 8.926 20.775 8.018 19.318 7.404 17.438 Z M 12.987 21.636 C 12.778 21.66 12.566 21.67 12.353 21.681 L 12.353 17.834 C 13.541 17.792 14.673 17.657 15.723 17.439 C 15.078 19.413 14.11 20.927 12.987 21.636 Z M 11.853 0 C 5.317 0 0 5.318 0 11.854 C 0 18.389 5.317 23.706 11.853 23.706 C 18.389 23.706 23.706 18.389 23.706 11.854 C 23.706 5.318 18.389 0 11.853 0 Z"/></svg><span id="lang-name">Nederlands</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 9 12 13.33 16.59 9 18 10.33 12 16 6 10.33z"/></svg></summary>
       <ul>
-        <li><a href="https://www.enreach.com/en-en/">Global</a></li>
-        <li><a href="https://enreach.de/de">Austria</a></li>
-        <li><a href="https://www.enreach.com/pt-br/">Brazil</a></li>
-        <li><a href="https://www.enreach.com/da-dk/">Denmark</a></li>
-        <li><a href="https://www.enreach.com/fr-fr/">France</a></li>
-        <li><a href="https://enreach.de/de/">Germany</a></li>
-        <li><a href="https://www.enreach.com/en-en">Italy</a></li>
-        <li><a href="https://www.enreach.com/lv-en/">Latvia (English)</a></li>
-        <li><a href="https://www.enreach.com/lv-lv/">Latvia (Latvian)</a></li>
-        <li><a href="https://www.enreach.com/nl-nl/" aria-current="true">Netherlands</a></li>
-        <li><a href="https://www.enreach.com/sp/">Service Providers</a></li>
-        <li><a href="https://enreach.es/">Spain</a></li>
-        <li><a href="https://enreach.de/de">Switzerland</a></li>
-        <li><a href="https://enconvo.co.uk">United Kingdom</a></li>
+        <li><a href="?lang=nl" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a></li>
+        <li><a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a></li>
+        <li><a href="?lang=es" lang="es" hreflang="es" data-lang="es">Español</a></li>
+        <li><a href="?lang=de" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+        <li><a href="?lang=fr" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
       </ul>
     </details>
   </div>
   <ul class="legal">
     <li>&copy; 2026 Copyright Enreach</li>
-    <li><a href="https://www.enreach.com/nl-nl/algemene-voorwaarden">Algemene Voorwaarden</a></li>
-    <li><a href="https://www.enreach.com/nl-nl/disclaimer">Disclaimer</a></li>
-    <li><a href="https://www.enreach.com/nl-nl/privacy-statement">Privacy Statement</a></li>
-    <li><button type="button" id="cookies">Cookievoorkeuren</button></li>
+    <li><a href="https://www.enreach.com/nl-nl/algemene-voorwaarden" data-i18n="terms">Algemene Voorwaarden</a></li>
+    <li><a href="https://www.enreach.com/nl-nl/disclaimer" data-i18n="disclaimer">Disclaimer</a></li>
+    <li><a href="https://www.enreach.com/nl-nl/privacy-statement" data-i18n="privacy">Privacy Statement</a></li>
+    <li><button type="button" id="cookies" data-i18n="cookies">Cookievoorkeuren</button></li>
   </ul>
 </div></footer>
 
 <dialog id="cookie-dialog" aria-labelledby="cookie-title">
-  <h3 id="cookie-title">Cookievoorkeuren</h3>
-  <p>De chat bewaart een bezoekersnummer en je gesprek in je browser. Zo kun je later verder waar je was. Deze pagina zelf plaatst geen cookies.</p>
-  <div><button type="button" class="cta" data-reset>Wis chatgegevens</button><button type="button" class="plain" data-close>Sluiten</button></div>
+  <h3 id="cookie-title" data-i18n="cookies">Cookievoorkeuren</h3>
+  <p data-i18n="cookieText">De chat bewaart een bezoekersnummer en je gesprek in je browser. Zo kun je later verder waar je was. Deze pagina zelf plaatst geen cookies.</p>
+  <div><button type="button" class="cta" data-reset data-i18n="clear">Wis chatgegevens</button><button type="button" class="plain" data-close data-i18n="close">Sluiten</button></div>
 </dialog>
 
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script>
+// Teksten per taal. Nederlands staat in de HTML zelf; de data-i18n-sleutels verwijzen hiernaar.
+var T = {
+ "nl": {
+  "offline": "De chat kan niet laden. Controleer je internetverbinding of adblocker.",
+  "pending": "Er staat al een bericht klaar in de chat. Verstuur dat eerst.",
+  "failed": "De vraag kon niet worden klaargezet. Typ hem zelf in de chat:"
+ },
+ "en": {
+  "title": "Enreach AI assistant",
+  "navQuestions": "Example questions",
+  "navContact": "Contact",
+  "h1": "Ask your question, get an answer right away",
+  "pitch": "The Enreach AI assistant answers questions about our telephony, DialoX and AI solutions. Need a colleague? It arranges a callback or an appointment for you.",
+  "start": "Start chat",
+  "askTitle": "What can we help you with?",
+  "askIntro": "Click a question. The chat opens with your question ready to send.",
+  "topic1": "Products",
+  "topic2": "Help using our products",
+  "topic3": "Contact a colleague",
+  "q1": "What does Enreach do?",
+  "q2": "What can the Smart Receptionist do?",
+  "q3": "What is Shomi?",
+  "q4": "How do I set up my voicemail?",
+  "q5": "How do I connect WhatsApp to DialoX?",
+  "q6": "I can't log in to the app",
+  "q7": "Can someone call me back about an invoice?",
+  "q8": "I'd like to schedule a demo",
+  "q9": "Can I continue on WhatsApp?",
+  "reachTitle": "One assistant, three ways to reach it",
+  "chatInfo": "Here on the website, also outside office hours.",
+  "waInfo": "Handy if you want to send a photo or document.",
+  "phone": "Phone",
+  "phoneInfo": "You speak to the assistant straight away.",
+  "waNumber": "+31 36 209 0390",
+  "phoneNumber": "+31 33 711 5606",
+  "note": "If you ask for a callback or an appointment in the chat, your request goes straight to our team. On weekdays between 09:00 and 17:00 (Dutch time) you can also speak to a colleague right away.",
+  "restart": "Start a new conversation",
+  "terms": "Terms and Conditions",
+  "disclaimer": "Disclaimer",
+  "privacy": "Privacy Statement",
+  "cookies": "Cookie preferences",
+  "cookieText": "The chat stores a visitor number and your conversation in your browser, so you can pick up where you left off. This page itself sets no cookies.",
+  "clear": "Clear chat data",
+  "close": "Close",
+  "offline": "The chat can't load. Check your internet connection or ad blocker.",
+  "pending": "There is already a message waiting in the chat. Send that one first.",
+  "failed": "The question couldn't be prepared. Type it in the chat yourself:",
+  "homeText": "Get an answer right away. Our AI assistant is happy to help.",
+  "homeCta": "Contact us",
+  "homeVia": "Or continue via:",
+  "powered": "Powered by Enreach"
+ },
+ "es": {
+  "title": "Asistente de IA de Enreach",
+  "navQuestions": "Preguntas de ejemplo",
+  "navContact": "Contacto",
+  "h1": "Haz tu pregunta y recibe respuesta al momento",
+  "pitch": "El asistente de IA de Enreach responde preguntas sobre nuestra telefonía, DialoX y las soluciones de IA. ¿Necesitas a un compañero? Te gestiona una llamada o una cita.",
+  "start": "Iniciar chat",
+  "askTitle": "¿En qué podemos ayudarte?",
+  "askIntro": "Haz clic en una pregunta. El chat se abre con la pregunta lista para enviar.",
+  "topic1": "Productos",
+  "topic2": "Ayuda con el uso",
+  "topic3": "Contacto con un compañero",
+  "q1": "¿Qué hace Enreach?",
+  "q2": "¿Qué puede hacer Smart Receptionist?",
+  "q3": "¿Qué es Shomi?",
+  "q4": "¿Cómo configuro mi buzón de voz?",
+  "q5": "¿Cómo conecto WhatsApp con DialoX?",
+  "q6": "No puedo iniciar sesión en la aplicación",
+  "q7": "¿Puede llamarme alguien por una factura?",
+  "q8": "Me gustaría programar una demo",
+  "q9": "¿Puedo continuar por WhatsApp?",
+  "reachTitle": "El mismo asistente, de tres maneras",
+  "chatInfo": "Aquí en la web, también fuera del horario de oficina.",
+  "waInfo": "Práctico si quieres enviar una foto o un documento.",
+  "phone": "Teléfono",
+  "phoneInfo": "Hablas directamente con el asistente.",
+  "waNumber": "+31 36 209 0390",
+  "phoneNumber": "+31 33 711 5606",
+  "note": "Si pides en el chat una llamada o una cita, tu solicitud llega directamente a nuestro equipo. Los días laborables entre las 09:00 y las 17:00 (hora neerlandesa) también puedes hablar enseguida con un compañero.",
+  "restart": "Empezar una nueva conversación",
+  "terms": "Términos y condiciones",
+  "disclaimer": "Aviso legal",
+  "privacy": "Declaración de privacidad",
+  "cookies": "Preferencias de cookies",
+  "cookieText": "El chat guarda un número de visitante y tu conversación en el navegador, para que puedas continuar donde lo dejaste. Esta página no instala cookies propias.",
+  "clear": "Borrar datos del chat",
+  "close": "Cerrar",
+  "offline": "No se puede cargar el chat. Comprueba tu conexión a internet o tu bloqueador de anuncios.",
+  "pending": "Ya hay un mensaje preparado en el chat. Envíalo primero.",
+  "failed": "No se pudo preparar la pregunta. Escríbela tú en el chat:",
+  "homeText": "Respuesta inmediata a tu pregunta. Nuestro asistente de IA te ayuda con gusto.",
+  "homeCta": "Contacta con nosotros",
+  "homeVia": "O continúa por:",
+  "powered": "Con tecnología de Enreach"
+ },
+ "de": {
+  "title": "Enreach KI-Assistent",
+  "navQuestions": "Beispielfragen",
+  "navContact": "Kontakt",
+  "h1": "Stellen Sie Ihre Frage, erhalten Sie sofort Antwort",
+  "pitch": "Der KI-Assistent von Enreach beantwortet Fragen zu unserer Telefonie, DialoX und KI-Lösungen. Sie möchten mit jemandem aus dem Team sprechen? Er veranlasst einen Rückruf oder Termin.",
+  "start": "Chat starten",
+  "askTitle": "Wobei können wir helfen?",
+  "askIntro": "Klicken Sie auf eine Frage. Der Chat öffnet sich und die Frage steht für Sie bereit.",
+  "topic1": "Produkte",
+  "topic2": "Hilfe bei der Nutzung",
+  "topic3": "Kontakt zum Team",
+  "q1": "Was macht Enreach?",
+  "q2": "Was kann der Smart Receptionist?",
+  "q3": "Was ist Shomi?",
+  "q4": "Wie richte ich meine Voicemail ein?",
+  "q5": "Wie verbinde ich WhatsApp mit DialoX?",
+  "q6": "Ich kann mich nicht in der App anmelden",
+  "q7": "Kann mich jemand wegen einer Rechnung zurückrufen?",
+  "q8": "Ich möchte gerne eine Demo vereinbaren",
+  "q9": "Kann ich über WhatsApp weitermachen?",
+  "reachTitle": "Ein Assistent, drei Wege",
+  "chatInfo": "Hier auf der Website, auch außerhalb der Bürozeiten.",
+  "waInfo": "Praktisch, wenn Sie ein Foto oder Dokument senden möchten.",
+  "phone": "Telefon",
+  "phoneInfo": "Sie sprechen direkt mit dem Assistenten.",
+  "waNumber": "+31 36 209 0390",
+  "phoneNumber": "+31 33 711 5606",
+  "note": "Wenn Sie im Chat um einen Rückruf oder Termin bitten, geht Ihre Anfrage direkt an unser Team. Werktags zwischen 09:00 und 17:00 Uhr (niederländische Zeit) können Sie auch sofort mit jemandem aus dem Team sprechen.",
+  "restart": "Neues Gespräch beginnen",
+  "terms": "Allgemeine Geschäftsbedingungen",
+  "disclaimer": "Haftungsausschluss",
+  "privacy": "Datenschutzerklärung",
+  "cookies": "Cookie-Einstellungen",
+  "cookieText": "Der Chat speichert eine Besuchernummer und Ihr Gespräch in Ihrem Browser, damit Sie später weitermachen können. Diese Seite selbst setzt keine Cookies.",
+  "clear": "Chatdaten löschen",
+  "close": "Schließen",
+  "offline": "Der Chat kann nicht geladen werden. Prüfen Sie Ihre Internetverbindung oder Ihren Werbeblocker.",
+  "pending": "Im Chat steht bereits eine Nachricht bereit. Senden Sie diese zuerst.",
+  "failed": "Die Frage konnte nicht vorbereitet werden. Geben Sie sie selbst im Chat ein:",
+  "homeText": "Sofort Antwort auf Ihre Frage. Unser KI-Assistent hilft Ihnen gerne weiter.",
+  "homeCta": "Kontaktieren Sie uns",
+  "homeVia": "Oder weiter über:",
+  "powered": "Bereitgestellt von Enreach"
+ },
+ "fr": {
+  "title": "Assistant IA d'Enreach",
+  "navQuestions": "Exemples de questions",
+  "navContact": "Contact",
+  "h1": "Posez votre question, obtenez une réponse immédiate",
+  "pitch": "L'assistant IA d'Enreach répond aux questions sur notre téléphonie, DialoX et nos solutions d'IA. Besoin d'un collègue ? Il organise un rappel ou un rendez-vous.",
+  "start": "Démarrer le chat",
+  "askTitle": "Comment pouvons-nous vous aider ?",
+  "askIntro": "Cliquez sur une question. Le chat s'ouvre et la question est prête à être envoyée.",
+  "topic1": "Produits",
+  "topic2": "Aide à l'utilisation",
+  "topic3": "Contact avec un collègue",
+  "q1": "Que fait Enreach ?",
+  "q2": "Que peut faire le Smart Receptionist ?",
+  "q3": "Qu'est-ce que Shomi ?",
+  "q4": "Comment configurer ma messagerie vocale ?",
+  "q5": "Comment connecter WhatsApp à DialoX ?",
+  "q6": "Je n'arrive pas à me connecter à l'application",
+  "q7": "Quelqu'un peut-il me rappeler au sujet d'une facture ?",
+  "q8": "Je souhaite planifier une démo",
+  "q9": "Puis-je continuer sur WhatsApp ?",
+  "reachTitle": "Le même assistant, trois façons de le joindre",
+  "chatInfo": "Ici sur le site, même en dehors des heures de bureau.",
+  "waInfo": "Pratique pour envoyer une photo ou un document.",
+  "phone": "Téléphone",
+  "phoneInfo": "Vous parlez directement à l'assistant.",
+  "waNumber": "+31 36 209 0390",
+  "phoneNumber": "+31 33 711 5606",
+  "note": "Si vous demandez un rappel ou un rendez-vous dans le chat, votre demande arrive directement à notre équipe. Les jours ouvrés entre 09h00 et 17h00 (heure des Pays-Bas), vous pouvez aussi parler tout de suite à un collègue.",
+  "restart": "Commencer une nouvelle conversation",
+  "terms": "Conditions générales",
+  "disclaimer": "Clause de non-responsabilité",
+  "privacy": "Déclaration de confidentialité",
+  "cookies": "Préférences de cookies",
+  "cookieText": "Le chat conserve un numéro de visiteur et votre conversation dans votre navigateur, pour que vous puissiez reprendre plus tard. Cette page elle-même ne dépose aucun cookie.",
+  "clear": "Effacer les données du chat",
+  "close": "Fermer",
+  "offline": "Le chat ne peut pas se charger. Vérifiez votre connexion internet ou votre bloqueur de publicités.",
+  "pending": "Un message attend déjà dans le chat. Envoyez-le d'abord.",
+  "failed": "La question n'a pas pu être préparée. Saisissez-la vous-même dans le chat :",
+  "homeText": "Une réponse immédiate à votre question. Notre assistant IA vous aide volontiers.",
+  "homeCta": "Contactez-nous",
+  "homeVia": "Ou continuez via :",
+  "powered": "Propulsé par Enreach"
+ }
+};
+var LANG = (function () {
+  var asked = new URLSearchParams(location.search).get("lang"), saved = null;
+  try { saved = localStorage.getItem("enreach_lang"); } catch (e) { /* opslag geblokkeerd */ }
+  return T[asked] ? asked : T[saved] ? saved : "nl";
+})();
+try { localStorage.setItem("enreach_lang", LANG); } catch (e) { /* opslag geblokkeerd */ }
+document.documentElement.lang = LANG;
+document.querySelectorAll("[data-i18n]").forEach(function (el) {
+  var text = T[LANG][el.dataset.i18n];
+  if (text) el.textContent = text;
+});
+document.querySelectorAll("[data-lang]").forEach(function (a) {
+  if (a.dataset.lang === LANG) {
+    a.setAttribute("aria-current", "true");
+    document.getElementById("lang-name").textContent = a.textContent;
+  }
+  a.addEventListener("click", function () {
+    // Een lopend gesprek houdt zijn taal; in de nieuwe taal begint een nieuw gesprek.
+    if (a.dataset.lang !== LANG) try { localStorage.removeItem("_botsqd_g"); } catch (e) { /* opslag geblokkeerd */ }
+  });
+});
+
+// De widget kiest zijn knopteksten op basis van de browsertaal; laat die de gekozen taal volgen.
+try { Object.defineProperty(navigator, "language", { configurable: true, get: function () { return LANG; } }); } catch (e) { /* widget valt terug op browsertaal */ }
+
 var BOT_ID = "8284ebd8-ea38-4245-9b54-71228e902599";
+
+// Het startscherm van de chat staat in DialoX alleen in het Nederlands. Voor andere talen
+// vervangen we die teksten zodra de widget zijn gegevens ophaalt. Lukt dat niet, dan blijft het Nederlands.
+if (LANG !== "nl") (function () {
+  var original = window.fetch;
+  window.fetch = function (input) {
+    var url = typeof input === "string" ? input : input.url || String(input);
+    var result = original.apply(this, arguments);
+    if (url.indexOf("/api/bot/" + BOT_ID) < 0) return result;
+    return result.then(function (response) {
+      return response.clone().json().then(function (bot) {
+        var t = T[LANG];
+        Object.assign(bot.widget.home, { description: t.homeText, conversation_cta: t.homeCta, or_contact_via: t.homeVia });
+        bot.widget.powered_by.text = t.powered;
+        bot.ui_labels = Object.assign({}, bot.ui_labels, { new_conversation: t.start });
+        return new Response(JSON.stringify(bot), { status: response.status, headers: { "content-type": "application/json" } });
+      }).catch(function () { return response; });
+    });
+  };
+})();
 
 // Officiële DialoX-widget (developer.dialox.ai/channel/web_widget)
 (function () {
   var el = document.createElement("script");
   el.setAttribute("src", "https://bsqd.me/js/widget.js");
-  el.setAttribute("data-botsquad", JSON.stringify({ botId: BOT_ID, locale: "nl" }));
-  el.onerror = function () { toast("De chat kan niet laden. Controleer je internetverbinding of adblocker."); };
+  el.setAttribute("data-botsquad", JSON.stringify({ botId: BOT_ID, locale: LANG }));
+  el.onerror = function () { toast(T[LANG].offline); };
   document.body.appendChild(el);
 })();
 
@@ -278,7 +469,7 @@ function prepare(question) {
       if (field) {
         if (field.value && samples.indexOf(field.value) < 0) {
           field.focus();
-          return toast("Er staat al een bericht klaar in de chat. Verstuur dat eerst.");
+          return toast(T[LANG].pending);
         }
         var proto = field.ownerDocument.defaultView.HTMLTextAreaElement.prototype;
         Object.getOwnPropertyDescriptor(proto, "value").set.call(field, question);
@@ -288,7 +479,7 @@ function prepare(question) {
       var start = !started && inWidget(".large-btn.primary");
       if (start) { started = true; start.click(); }
       if (Date.now() < deadline) return setTimeout(attempt, 200);
-      toast("De vraag kon niet worden klaargezet. Typ hem zelf in de chat: " + question);
+      toast(T[LANG].failed + " " + question);
     })();
   });
 }
@@ -314,7 +505,7 @@ var dialog = document.getElementById("cookie-dialog");
 document.getElementById("cookies").addEventListener("click", function () { dialog.showModal(); });
 dialog.querySelector("[data-close]").addEventListener("click", function () { dialog.close(); });
 
-// Landenmenu sluit bij klik ernaast en met Escape.
+// Taalmenu sluit bij klik ernaast en met Escape.
 var sites = document.querySelector(".sites");
 document.addEventListener("click", function (e) { if (!sites.contains(e.target)) sites.open = false; });
 sites.addEventListener("keydown", function (e) {
