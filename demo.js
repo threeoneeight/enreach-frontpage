@@ -33,6 +33,82 @@
     field.addEventListener("input", function () { if (field.getAttribute("aria-invalid") === "true") check(field); });
   });
 
+  // Eigen keuzelijst in de stijl van de site. De gewone <select> blijft (onzichtbaar) de waarde bewaren.
+  form.querySelectorAll("select").forEach(function (select) {
+    var label = form.querySelector('label[for="' + select.id + '"]'), options = Array.prototype.slice.call(select.options, 1);
+    var box = document.createElement("div"), button = document.createElement("button"), list = document.createElement("ul");
+    var active = 0, typed = "", typedAt = 0;
+    label.id = select.id + "-label";
+    box.className = "pick";
+    button.type = "button";
+    button.id = select.id + "-button";
+    list.id = select.id + "-list";
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-labelledby", label.id);
+    Object.entries({ role: "combobox", "aria-haspopup": "listbox", "aria-expanded": "false", "aria-controls": list.id, "aria-labelledby": label.id + " " + button.id, "aria-describedby": select.id + "-error", "aria-required": "true" }).forEach(function (a) { button.setAttribute(a[0], a[1]); });
+    var items = options.map(function (option, i) {
+      var item = document.createElement("li");
+      item.id = select.id + "-" + i;
+      item.textContent = option.textContent;
+      item.setAttribute("role", "option");
+      item.addEventListener("click", function () { choose(i); });
+      item.addEventListener("pointermove", function () { if (active !== i) mark(i); });
+      return list.appendChild(item);
+    });
+    select.before(box);
+    box.append(button, list, select);
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    function sync() {
+      var index = select.selectedIndex - 1;
+      button.textContent = select.options[Math.max(select.selectedIndex, 0)].textContent;
+      button.classList.toggle("empty", index < 0);
+      items.forEach(function (item, i) { item.setAttribute("aria-selected", i === index ? "true" : "false"); });
+    }
+    function mark(i, scroll) {
+      active = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach(function (item, n) { item.classList.toggle("active", n === active); });
+      button.setAttribute("aria-activedescendant", items[active].id);
+      if (scroll) items[active].scrollIntoView({ block: "nearest" });
+    }
+    function toggle(open) {
+      list.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (open) { mark(Math.max(select.selectedIndex - 1, 0), true); list.scrollIntoView({ block: "nearest" }); }
+      else button.removeAttribute("aria-activedescendant");
+    }
+    function choose(i) {
+      select.selectedIndex = i + 1;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      sync();
+      toggle(false);
+      button.focus();
+    }
+    button.addEventListener("click", function () { toggle(list.hidden); });
+    button.addEventListener("keydown", function (e) {
+      var open = !list.hidden, move = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (move !== undefined) { e.preventDefault(); if (open) mark(move, true); else toggle(true); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (open) choose(active); else toggle(true); }
+      else if (e.key === "Escape" && open) { e.preventDefault(); e.stopPropagation(); toggle(false); }
+      else if (e.key === "Tab" && open) choose(active);
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typed = (Date.now() - typedAt < 700 ? typed : "") + e.key.toLowerCase();
+        typedAt = Date.now();
+        var hit = items.findIndex(function (item) { return item.textContent.toLowerCase().indexOf(typed) === 0; });
+        if (!open) toggle(true);
+        if (hit >= 0) mark(hit, true);
+      }
+    });
+    list.addEventListener("pointerdown", function (e) { e.preventDefault(); }); // houd de focus op de knop
+    button.addEventListener("blur", function () { toggle(false); });
+    select.addEventListener("focus", function () { button.focus(); }); // label of foutmelding wijst naar de select
+    new MutationObserver(function () { button.setAttribute("aria-invalid", select.getAttribute("aria-invalid") || "false"); }).observe(select, { attributes: true, attributeFilter: ["aria-invalid"] });
+    form.addEventListener("reset", function () { setTimeout(sync); });
+    sync();
+  });
+
   document.querySelectorAll("[data-demo]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (form.hidden) { form.reset(); form.hidden = false; done.hidden = true; }
