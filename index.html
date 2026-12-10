@@ -67,11 +67,15 @@ button { font: inherit; cursor: pointer; border: 0; }
 
 .examples { padding-block: clamp(64px, 8vw, 104px); }
 .vnote { margin-top: 14px; color: var(--grey); }
-.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); margin-top: 40px; }
-.videos figure { margin: 0; min-width: 0; }
-.videos video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: var(--purple); border-radius: 18px; }
-.videos h3 { margin-top: 18px; font-size: 21px; line-height: 1.3; color: var(--purple); }
-.videos figcaption p { margin-top: 4px; color: var(--grey); font-size: 17px; }
+.videos { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 32px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; }
+.videos::-webkit-scrollbar { display: none; }
+.videos figure { margin: 0; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.videos video { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1028; background: var(--purple); border-radius: 18px; }
+.videos figcaption { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.35; font-weight: 500; color: var(--purple); text-wrap: balance; }
+.slide-nav { display: flex; align-items: center; gap: 18px; margin-top: 28px; color: var(--purple); font-weight: 700; font-variant-numeric: tabular-nums; }
+.slide-nav button { display: grid; place-items: center; width: 50px; height: 50px; background: var(--purple); color: #fff; border-radius: 50%; }
+.slide-nav button:hover:not(:disabled) { background: #6400b5; }
+.slide-nav button:disabled { background: #ddd4ee; cursor: default; }
 
 .note { background: #ebe5ff; padding-block: 28px; font-size: 16px; }
 .note .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
@@ -105,8 +109,8 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
 .toast.on { visibility: visible; opacity: 1; }
 
 @media (max-width: 760px) {
-  .videos { grid-template-columns: repeat(3, 82%); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter); }
-  .videos figure { scroll-snap-align: start; }
+  .videos figure { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; align-content: start; }
+  .videos figcaption { font-size: 19px; }
   nav { display: none; }
   .topic { grid-template-columns: 1fr; gap: 8px; }
   .reach dl { grid-template-columns: 1fr; }
@@ -156,32 +160,37 @@ dialog div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px
     <h2 data-i18n="reachTitle">Dezelfde assistent, drie manieren</h2>
     <dl>
       <div><dt>Chat</dt><dd class="main"><button type="button" data-open data-i18n="start">Start gesprek</button></dd><dd data-i18n="chatInfo">Hier op de website, ook buiten kantooruren.</dd></div>
-      <div><dt>WhatsApp</dt><dd class="main"><a href="https://wa.me/31362090390" target="_blank" rel="noopener" data-i18n="waNumber">036 209 0390</a></dd><dd data-i18n="waInfo">Handig als je een foto of document wilt sturen.</dd></div>
-      <div><dt data-i18n="phone">Telefoon</dt><dd class="main"><a href="tel:+31337115606" data-i18n="phoneNumber">033 711 5606</a></dd><dd data-i18n="phoneInfo">Je krijgt de assistent direct aan de lijn.</dd></div>
+      <div><dt>WhatsApp</dt><dd class="main"><a href="https://wa.me/31362090390" target="_blank" rel="noopener" data-i18n="waAction">Verstuur een app</a></dd><dd data-i18n="waInfo">Handig als je een foto of document wilt sturen.</dd></div>
+      <div><dt data-i18n="phone">Telefoon</dt><dd class="main"><a href="tel:+31337115606" data-i18n="phoneAction">Bel ons</a></dd><dd data-i18n="phoneInfo">Je krijgt de assistent direct aan de lijn.</dd></div>
     </dl>
   </div></section>
   <section class="examples" id="voorbeelden"><div class="wrap">
-    <h2 data-i18n="examples">Voorbeelden</h2>
+    <h2 id="ex-title" data-i18n="examples">Voorbeelden</h2>
     <p class="vnote" data-i18n="vNote" hidden></p>
-    <div class="videos">
+    <div class="videos" tabindex="0" role="group" aria-labelledby="ex-title">
       <figure>
-        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="videos/krijg-grip-op-klantvragen.jpg" aria-labelledby="v1">
-          <source src="videos/krijg-grip-op-klantvragen.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" width="1080" height="1028" poster="videos/terugbelverzoek.jpg" aria-labelledby="v1">
+          <source src="videos/terugbelverzoek.mp4" type="video/mp4">
         </video>
-        <figcaption><h3 id="v1" data-i18n="v1Title">Grip op klantvragen</h3><p data-i18n="v1Text">Een keuzemenu loopt vast, de AI-assistent regelt de terugbelnotitie.</p></figcaption>
+        <figcaption id="v1" data-i18n="v1Text">Een keuzemenu loopt vast, de AI-assistent regelt de terugbelnotitie.</figcaption>
       </figure>
       <figure>
-        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="videos/krijg-grip-op-vragen-na-vijven.jpg" aria-labelledby="v2">
-          <source src="videos/krijg-grip-op-vragen-na-vijven.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" width="1080" height="1028" poster="videos/na-sluitingstijd.jpg" aria-labelledby="v2">
+          <source src="videos/na-sluitingstijd.mp4" type="video/mp4">
         </video>
-        <figcaption><h3 id="v2" data-i18n="v2Title">Vragen na vijven</h3><p data-i18n="v2Text">Ook na sluitingstijd komt een aanvraag bij het juiste team terecht.</p></figcaption>
+        <figcaption id="v2" data-i18n="v2Text">Ook na sluitingstijd komt een aanvraag bij het juiste team terecht.</figcaption>
       </figure>
       <figure>
-        <video controls muted playsinline preload="metadata" width="1080" height="1350" poster="videos/krijg-grip-op-elk-kanaal.jpg" aria-labelledby="v3">
-          <source src="videos/krijg-grip-op-elk-kanaal.mp4" type="video/mp4">
+        <video controls muted playsinline preload="metadata" width="1080" height="1028" poster="videos/naar-whatsapp.jpg" aria-labelledby="v3">
+          <source src="videos/naar-whatsapp.mp4" type="video/mp4">
         </video>
-        <figcaption><h3 id="v3" data-i18n="v3Title">Van chat naar WhatsApp</h3><p data-i18n="v3Text">De klant wisselt van kanaal en hoeft niets opnieuw uit te leggen.</p></figcaption>
+        <figcaption id="v3" data-i18n="v3Text">De klant wisselt van kanaal en hoeft niets opnieuw uit te leggen.</figcaption>
       </figure>
+    </div>
+    <div class="slide-nav">
+      <button type="button" data-step="-1" aria-label="Vorig filmpje" data-i18n-label="prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="slide-count" aria-live="polite">1 / 3</span>
+      <button type="button" data-step="1" aria-label="Volgend filmpje" data-i18n-label="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div></section>
 
@@ -256,8 +265,6 @@ var T = {
   "waInfo": "Handy if you want to send a photo or document.",
   "phone": "Phone",
   "phoneInfo": "You speak to the assistant straight away.",
-  "waNumber": "+31 36 209 0390",
-  "phoneNumber": "+31 33 711 5606",
   "note": "If you ask for a callback or an appointment in the chat, your request goes straight to our team. On weekdays between 09:00 and 17:00 (Dutch time) you can also speak to a colleague right away.",
   "restart": "Start a new conversation",
   "terms": "Terms and Conditions",
@@ -276,12 +283,13 @@ var T = {
   "powered": "Powered by Enreach",
   "examples": "Examples",
   "vNote": "The videos are in Dutch.",
-  "v1Title": "Get a grip on customer questions",
   "v1Text": "A menu bot gets stuck, the AI assistant arranges the callback.",
-  "v2Title": "Questions after five",
   "v2Text": "Even after closing time, a request reaches the right team.",
-  "v3Title": "From chat to WhatsApp",
-  "v3Text": "The customer switches channel and doesn't have to explain anything twice."
+  "v3Text": "The customer switches channel and doesn't have to explain anything twice.",
+  "waAction": "Send a message",
+  "phoneAction": "Call us",
+  "prev": "Previous video",
+  "next": "Next video"
  },
  "es": {
   "title": "Asistente de IA de Enreach",
@@ -309,8 +317,6 @@ var T = {
   "waInfo": "Práctico si quieres enviar una foto o un documento.",
   "phone": "Teléfono",
   "phoneInfo": "Hablas directamente con el asistente.",
-  "waNumber": "+31 36 209 0390",
-  "phoneNumber": "+31 33 711 5606",
   "note": "Si pides en el chat una llamada o una cita, tu solicitud llega directamente a nuestro equipo. Los días laborables entre las 09:00 y las 17:00 (hora neerlandesa) también puedes hablar enseguida con un compañero.",
   "restart": "Empezar una nueva conversación",
   "terms": "Términos y condiciones",
@@ -329,12 +335,13 @@ var T = {
   "powered": "Con tecnología de Enreach",
   "examples": "Ejemplos",
   "vNote": "Los vídeos están en neerlandés.",
-  "v1Title": "Control sobre las preguntas de clientes",
   "v1Text": "Un bot de menú se atasca; el asistente de IA gestiona la llamada.",
-  "v2Title": "Preguntas después de las cinco",
   "v2Text": "También fuera de horario, la solicitud llega al equipo adecuado.",
-  "v3Title": "Del chat a WhatsApp",
-  "v3Text": "El cliente cambia de canal y no tiene que volver a explicar nada."
+  "v3Text": "El cliente cambia de canal y no tiene que volver a explicar nada.",
+  "waAction": "Envía un mensaje",
+  "phoneAction": "Llámanos",
+  "prev": "Vídeo anterior",
+  "next": "Vídeo siguiente"
  },
  "de": {
   "title": "Enreach KI-Assistent",
@@ -362,8 +369,6 @@ var T = {
   "waInfo": "Praktisch, wenn Sie ein Foto oder Dokument senden möchten.",
   "phone": "Telefon",
   "phoneInfo": "Sie sprechen direkt mit dem Assistenten.",
-  "waNumber": "+31 36 209 0390",
-  "phoneNumber": "+31 33 711 5606",
   "note": "Wenn Sie im Chat um einen Rückruf oder Termin bitten, geht Ihre Anfrage direkt an unser Team. Werktags zwischen 09:00 und 17:00 Uhr (niederländische Zeit) können Sie auch sofort mit jemandem aus dem Team sprechen.",
   "restart": "Neues Gespräch beginnen",
   "terms": "Allgemeine Geschäftsbedingungen",
@@ -382,12 +387,13 @@ var T = {
   "powered": "Bereitgestellt von Enreach",
   "examples": "Beispiele",
   "vNote": "Die Videos sind auf Niederländisch.",
-  "v1Title": "Kundenfragen im Griff",
   "v1Text": "Ein Menü-Bot bleibt stecken, der KI-Assistent veranlasst den Rückruf.",
-  "v2Title": "Fragen nach Feierabend",
   "v2Text": "Auch nach Geschäftsschluss erreicht eine Anfrage das richtige Team.",
-  "v3Title": "Vom Chat zu WhatsApp",
-  "v3Text": "Der Kunde wechselt den Kanal und muss nichts noch einmal erklären."
+  "v3Text": "Der Kunde wechselt den Kanal und muss nichts noch einmal erklären.",
+  "waAction": "Nachricht senden",
+  "phoneAction": "Rufen Sie uns an",
+  "prev": "Vorheriges Video",
+  "next": "Nächstes Video"
  },
  "fr": {
   "title": "Assistant IA d'Enreach",
@@ -415,8 +421,6 @@ var T = {
   "waInfo": "Pratique pour envoyer une photo ou un document.",
   "phone": "Téléphone",
   "phoneInfo": "Vous parlez directement à l'assistant.",
-  "waNumber": "+31 36 209 0390",
-  "phoneNumber": "+31 33 711 5606",
   "note": "Si vous demandez un rappel ou un rendez-vous dans le chat, votre demande arrive directement à notre équipe. Les jours ouvrés entre 09h00 et 17h00 (heure des Pays-Bas), vous pouvez aussi parler tout de suite à un collègue.",
   "restart": "Commencer une nouvelle conversation",
   "terms": "Conditions générales",
@@ -435,12 +439,13 @@ var T = {
   "powered": "Propulsé par Enreach",
   "examples": "Exemples",
   "vNote": "Les vidéos sont en néerlandais.",
-  "v1Title": "Maîtriser les questions des clients",
   "v1Text": "Un bot à menu se bloque, l'assistant IA organise le rappel.",
-  "v2Title": "Des questions après 17 heures",
   "v2Text": "Même après la fermeture, la demande arrive à la bonne équipe.",
-  "v3Title": "Du chat à WhatsApp",
-  "v3Text": "Le client change de canal sans devoir tout réexpliquer."
+  "v3Text": "Le client change de canal sans devoir tout réexpliquer.",
+  "waAction": "Envoyez un message",
+  "phoneAction": "Appelez-nous",
+  "prev": "Vidéo précédente",
+  "next": "Vidéo suivante"
  }
 };
 var LANG = (function () {
@@ -453,6 +458,10 @@ document.documentElement.lang = LANG;
 document.querySelectorAll("[data-i18n]").forEach(function (el) {
   var text = T[LANG][el.dataset.i18n];
   if (text) { el.textContent = text; el.hidden = false; }
+});
+document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
+  var label = T[LANG][el.dataset.i18nLabel];
+  if (label) el.setAttribute("aria-label", label);
 });
 document.querySelectorAll("[data-lang]").forEach(function (a) {
   if (a.dataset.lang === LANG) {
@@ -572,13 +581,44 @@ var dialog = document.getElementById("cookie-dialog");
 document.getElementById("cookies").addEventListener("click", function () { dialog.showModal(); });
 dialog.querySelector("[data-close]").addEventListener("click", function () { dialog.close(); });
 
-// Eén filmpje tegelijk.
-var videos = document.querySelectorAll(".videos video");
-videos.forEach(function (v) {
-  v.addEventListener("play", function () {
-    videos.forEach(function (other) { if (other !== v) other.pause(); });
-  });
+// Slider: pijlen, vegen en pijltjestoetsen. Het filmpje dat je verlaat stopt.
+var slider = document.querySelector(".videos"), videos = slider.querySelectorAll("video"), steps = document.querySelectorAll("[data-step]");
+var current = 0, target = null, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function slideWidth() { return videos[1].closest("figure").offsetLeft - videos[0].closest("figure").offsetLeft; }
+function show(index) {
+  current = index;
+  videos.forEach(function (v, i) { if (i !== index) v.pause(); });
+  document.getElementById("slide-count").textContent = index + 1 + " / " + videos.length;
+  steps[0].disabled = index === 0;
+  steps[1].disabled = index === videos.length - 1;
+}
+function go(index) {
+  if (index < 0 || index >= videos.length) return;
+  target = index;
+  show(index);
+  slider.scrollTo({ left: index * slideWidth(), behavior: calm ? "auto" : "smooth" });
+  if (!calm) { videos[index].currentTime = 0; videos[index].play().catch(function () { /* bezoeker start zelf */ }); }
+}
+steps.forEach(function (b) { b.addEventListener("click", function () { go(current + Number(b.dataset.step)); }); });
+slider.addEventListener("keydown", function (e) {
+  if (e.target !== slider || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  e.preventDefault();
+  go(current + (e.key === "ArrowRight" ? 1 : -1));
 });
+var settle;
+slider.addEventListener("scroll", function () {
+  clearTimeout(settle);
+  settle = setTimeout(function () {
+    var index = Math.round(slider.scrollLeft / slideWidth());
+    if (target !== null && index !== target) return; // nog onderweg na een klik
+    target = null;
+    if (index !== current) show(index);
+  }, 140);
+});
+["pointerdown", "touchstart", "wheel"].forEach(function (type) {
+  slider.addEventListener(type, function () { target = null; }, { passive: true });
+});
+show(0);
 
 // Taalmenu sluit bij klik ernaast en met Escape.
 var sites = document.querySelector(".sites");
