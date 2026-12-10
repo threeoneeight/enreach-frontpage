@@ -149,16 +149,6 @@ button { font: inherit; cursor: pointer; border: 0; }
 footer { background: var(--purple); color: #fff; padding-block: 56px; }
 footer :focus-visible { outline-color: #fff; }
 .foot-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid rgb(255 255 255 / .18); }
-.sites { position: relative; font-size: 15px; }
-.sites summary { display: flex; align-items: center; gap: 9px; padding: 10px 16px; border: 1px solid rgb(255 255 255 / .25); border-radius: 99px; background: rgb(255 255 255 / .1); cursor: pointer; list-style: none; }
-.sites summary::-webkit-details-marker { display: none; }
-.sites summary:hover { background: rgb(255 255 255 / .18); }
-.sites[open] .chev { transform: rotate(180deg); }
-.sites ul { position: absolute; right: 0; bottom: calc(100% + 8px); width: 220px; max-height: 320px; overflow-y: auto; list-style: none; padding: 8px; background: #fff; border-radius: 13px; box-shadow: 0 12px 32px rgb(28 0 58 / .35); z-index: 5; }
-.sites li a { display: block; padding: 9px 14px; border-radius: 8px; color: var(--purple); text-decoration: none; }
-.sites li a:hover { background: #ebe5ff; }
-.sites li a[aria-current] { font-weight: 700; }
-.sites li a:focus-visible { outline-color: var(--violet); outline-offset: -3px; }
 .copy { padding-top: 28px; font-size: 15px; color: rgb(255 255 255 / .85); }
 
 dialog { margin: auto; width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; border: 0; border-radius: 24px; padding: clamp(24px, 5vw, 44px); color: var(--ink); }
@@ -315,16 +305,6 @@ dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: non
 <footer><div class="wrap">
   <div class="foot-top">
     <a class="home" href="#top" aria-label="Enreach, naar boven" data-i18n-label="top"><svg class="mark" viewBox="11 11 110 110" aria-hidden="true"><path fill="#fff" d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/></svg></a>
-    <details class="sites">
-      <summary><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 14.921 21.211 C 15.74 20.193 16.411 18.804 16.872 17.163 C 18.67 16.657 20.156 15.897 21.193 14.969 C 20.208 17.914 17.872 20.241 14.921 21.211 Z M 2.745 15.602 C 3.695 16.245 4.885 16.777 6.255 17.162 C 6.675 18.654 7.27 19.93 7.991 20.916 C 5.622 19.903 3.73 17.986 2.745 15.602 Z M 7.992 2.79 C 7.271 3.777 6.675 5.053 6.255 6.545 C 4.885 6.931 3.695 7.463 2.745 8.105 C 3.73 5.721 5.622 3.804 7.992 2.79 Z M 21.194 8.739 C 20.156 7.811 18.67 7.05 16.872 6.545 C 16.411 4.903 15.74 3.514 14.92 2.495 C 17.872 3.465 20.208 5.793 21.194 8.739 Z M 17.551 12.354 L 21.681 12.354 C 21.677 12.423 21.675 12.492 21.67 12.561 C 21.236 13.985 19.532 15.235 17.148 16.014 C 17.384 14.878 17.522 13.648 17.551 12.354 Z M 12.353 16.835 L 12.353 12.354 L 16.552 12.354 C 16.516 13.765 16.335 15.109 16.036 16.326 C 14.902 16.605 13.659 16.783 12.353 16.835 Z M 6.575 12.354 L 11.353 12.354 L 11.353 16.849 C 9.836 16.833 8.392 16.646 7.091 16.326 C 6.792 15.109 6.611 13.765 6.575 12.354 Z M 2.025 12.354 L 5.576 12.354 C 5.605 13.648 5.743 14.878 5.979 16.013 C 4.331 15.475 3.005 14.712 2.198 13.822 C 2.101 13.345 2.051 12.853 2.025 12.354 Z M 5.576 11.354 L 2.025 11.354 C 2.051 10.855 2.101 10.363 2.198 9.886 C 3.004 8.996 4.331 8.233 5.979 7.694 C 5.743 8.83 5.605 10.06 5.576 11.354 Z M 11.353 6.858 L 11.353 11.354 L 6.575 11.354 C 6.611 9.943 6.792 8.599 7.091 7.382 C 8.392 7.062 9.836 6.874 11.353 6.858 Z M 16.552 11.354 L 12.353 11.354 L 12.353 6.873 C 13.659 6.925 14.902 7.103 16.036 7.381 C 16.335 8.599 16.516 9.943 16.552 11.354 Z M 21.681 11.354 L 17.551 11.354 C 17.522 10.06 17.384 8.83 17.148 7.694 C 19.532 8.473 21.236 9.723 21.67 11.147 C 21.675 11.215 21.677 11.285 21.681 11.354 Z M 15.723 6.269 C 14.673 6.051 13.541 5.916 12.353 5.874 L 12.353 2.026 C 12.565 2.036 12.777 2.047 12.985 2.071 C 14.109 2.778 15.078 4.293 15.723 6.269 Z M 9.981 2.184 C 10.428 2.097 10.887 2.049 11.353 2.026 L 11.353 5.858 C 9.953 5.872 8.624 6.016 7.404 6.269 C 8.018 4.389 8.926 2.931 9.981 2.184 Z M 7.404 17.438 C 8.624 17.692 9.953 17.836 11.353 17.849 L 11.353 21.681 C 10.887 21.657 10.427 21.609 9.98 21.523 C 8.926 20.775 8.018 19.318 7.404 17.438 Z M 12.987 21.636 C 12.778 21.66 12.566 21.67 12.353 21.681 L 12.353 17.834 C 13.541 17.792 14.673 17.657 15.723 17.439 C 15.078 19.413 14.11 20.927 12.987 21.636 Z M 11.853 0 C 5.317 0 0 5.318 0 11.854 C 0 18.389 5.317 23.706 11.853 23.706 C 18.389 23.706 23.706 18.389 23.706 11.854 C 23.706 5.318 18.389 0 11.853 0 Z"/></svg><span id="lang-name">Nederlands</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 9 12 13.33 16.59 9 18 10.33 12 16 6 10.33z"/></svg></summary>
-      <ul>
-        <li><a href="?lang=nl" lang="nl" hreflang="nl" data-lang="nl">Nederlands</a></li>
-        <li><a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a></li>
-        <li><a href="?lang=es" lang="es" hreflang="es" data-lang="es">Español</a></li>
-        <li><a href="?lang=de" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
-        <li><a href="?lang=fr" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
-      </ul>
-    </details>
   </div>
   <p class="copy">&copy; 2026 Copyright Enreach</p>
 </div></footer>
@@ -337,7 +317,7 @@ dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: non
     <div class="field"><label for="d-voornaam" data-i18n="first">Voornaam</label><input id="d-voornaam" name="voornaam" type="text" autocomplete="given-name" maxlength="120" required aria-describedby="d-voornaam-error"><p class="err" id="d-voornaam-error"></p></div>
     <div class="field"><label for="d-achternaam" data-i18n="last">Achternaam</label><input id="d-achternaam" name="achternaam" type="text" autocomplete="family-name" maxlength="120" required aria-describedby="d-achternaam-error"><p class="err" id="d-achternaam-error"></p></div>
     <div class="field"><label for="d-bedrijf" data-i18n="company">Bedrijfsnaam</label><input id="d-bedrijf" name="bedrijf" type="text" autocomplete="organization" maxlength="120" required aria-describedby="d-bedrijf-error"><p class="err" id="d-bedrijf-error"></p></div>
-    <div class="field"><label for="d-provincie" data-i18n="province">Provincie</label><select id="d-provincie" name="provincie" required aria-describedby="d-provincie-error"><option value="" data-i18n="chooseProvince">Kies een provincie</option><option>Drenthe</option><option>Flevoland</option><option>Friesland</option><option>Gelderland</option><option>Groningen</option><option>Limburg</option><option>Noord-Brabant</option><option>Noord-Holland</option><option>Overijssel</option><option>Utrecht</option><option>Zeeland</option><option>Zuid-Holland</option><option value="Buiten Nederland" data-i18n="abroad">Buiten Nederland</option></select><p class="err" id="d-provincie-error"></p></div>
+    <div class="field"><label for="d-provincie" data-i18n="province">Provincie</label><select id="d-provincie" name="provincie" required aria-describedby="d-provincie-error"><option value="" data-i18n="chooseProvince">Kies een provincie</option><option>Drenthe</option><option>Flevoland</option><option>Friesland</option><option>Gelderland</option><option>Groningen</option><option>Limburg</option><option>Noord-Brabant</option><option>Noord-Holland</option><option>Overijssel</option><option>Utrecht</option><option>Zeeland</option><option>Zuid-Holland</option></select><p class="err" id="d-provincie-error"></p></div>
     <div class="field"><label for="d-telefoon" data-i18n="tel">Telefoonnummer</label><input id="d-telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="120" required aria-describedby="d-telefoon-error"><p class="err" id="d-telefoon-error"></p></div>
     <div class="field"><label for="d-email" data-i18n="mail">E-mailadres</label><input id="d-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="d-email-error"><p class="err" id="d-email-error"></p></div>
     <div class="field wide"><label for="d-bericht" data-i18n="message">Bericht</label><textarea id="d-bericht" name="bericht" rows="4" maxlength="3000" required aria-describedby="d-bericht-error"></textarea><p class="err" id="d-bericht-error"></p></div>
@@ -421,8 +401,7 @@ var T = {
   "message": "Message",
   "doneTitle": "Your request has been sent",
   "province": "Province",
-  "chooseProvince": "Choose a province",
-  "abroad": "Outside the Netherlands"
+  "chooseProvince": "Choose a province"
  },
  "es": {
   "title": "Asistente de IA de Enreach",
@@ -480,8 +459,7 @@ var T = {
   "message": "Mensaje",
   "doneTitle": "Tu solicitud se ha enviado",
   "province": "Provincia",
-  "chooseProvince": "Elige una provincia",
-  "abroad": "Fuera de los Países Bajos"
+  "chooseProvince": "Elige una provincia"
  },
  "de": {
   "title": "Enreach KI-Assistent",
@@ -539,8 +517,7 @@ var T = {
   "message": "Nachricht",
   "doneTitle": "Ihre Anfrage wurde gesendet",
   "province": "Provinz",
-  "chooseProvince": "Provinz wählen",
-  "abroad": "Außerhalb der Niederlande"
+  "chooseProvince": "Provinz wählen"
  },
  "fr": {
   "title": "Assistant IA d'Enreach",
@@ -598,16 +575,11 @@ var T = {
   "message": "Message",
   "doneTitle": "Votre demande a été envoyée",
   "province": "Province",
-  "chooseProvince": "Choisissez une province",
-  "abroad": "Hors des Pays-Bas"
+  "chooseProvince": "Choisissez une province"
  }
 };
-var LANG = (function () {
-  var asked = new URLSearchParams(location.search).get("lang"), saved = null;
-  try { saved = localStorage.getItem("enreach_lang"); } catch (e) { /* opslag geblokkeerd */ }
-  return T[asked] ? asked : T[saved] ? saved : "nl";
-})();
-try { localStorage.setItem("enreach_lang", LANG); } catch (e) { /* opslag geblokkeerd */ }
+// De taalkeuze is weggehaald: de site is altijd Nederlands. De andere talen in T zijn bewaard voor later.
+var LANG = "nl";
 document.documentElement.lang = LANG;
 document.querySelectorAll("[data-i18n]").forEach(function (el) {
   var text = T[LANG][el.dataset.i18n];
@@ -616,16 +588,6 @@ document.querySelectorAll("[data-i18n]").forEach(function (el) {
 document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
   var label = T[LANG][el.dataset.i18nLabel];
   if (label) el.setAttribute("aria-label", label);
-});
-document.querySelectorAll("[data-lang]").forEach(function (a) {
-  if (a.dataset.lang === LANG) {
-    a.setAttribute("aria-current", "true");
-    document.getElementById("lang-name").textContent = a.textContent;
-  }
-  a.addEventListener("click", function () {
-    // Een lopend gesprek houdt zijn taal; in de nieuwe taal begint een nieuw gesprek.
-    if (a.dataset.lang !== LANG) try { localStorage.removeItem("_botsqd_g"); } catch (e) { /* opslag geblokkeerd */ }
-  });
 });
 
 // De widget kiest zijn knopteksten op basis van de browsertaal; laat die de gekozen taal volgen.
@@ -737,12 +699,6 @@ function float() { topbar.classList.toggle("floating", window.scrollY > 24); }
 window.addEventListener("scroll", float, { passive: true });
 float();
 
-// Taalmenu sluit bij klik ernaast en met Escape.
-var sites = document.querySelector(".sites");
-document.addEventListener("click", function (e) { if (!sites.contains(e.target)) sites.open = false; });
-sites.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") { sites.open = false; sites.querySelector("summary").focus(); }
-});
 </script>
 <script src="voorbeelden.js?v=4"></script>
 <script src="demo.js?v=4"></script>
