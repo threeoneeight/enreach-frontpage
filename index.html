@@ -50,6 +50,17 @@ button { font: inherit; cursor: pointer; border: 0; }
 .start { background: var(--lilac); color: var(--ink); font-weight: 700; padding: 16px 28px; border-radius: var(--bubble); }
 .start:hover { background: #c3b3ff; }
 
+.how { background: #fff; padding-block: clamp(64px, 9vw, 120px); }
+.how-intro { max-width: 38em; margin: 18px 0 48px; color: var(--grey); }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
+.how-col { padding-top: 26px; border-top: 3px solid var(--lilac); }
+.how-icon { display: block; width: 56px; height: 56px; padding: 14px; margin-bottom: 20px; border-radius: var(--bubble); background: var(--purple); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.how-col h3 { font: 900 clamp(26px, 2.6vw, 32px)/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; color: var(--purple); }
+.how-col p { margin-top: 12px; }
+.how-col ul { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 10px; color: var(--grey); font-size: 17px; }
+.how-col li { position: relative; padding-left: 24px; }
+.how-col li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 5px 5px 1px 5px; background: var(--lilac); }
+
 .ask { padding-block: clamp(64px, 9vw, 120px); }
 .ask > p { max-width: 36em; margin: 18px 0 48px; color: var(--grey); }
 .topics { display: grid; gap: 40px; }
@@ -204,6 +215,7 @@ dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: non
   .meter { width: 100%; }
 }
 @media (max-width: 760px) {
+  .how-grid { grid-template-columns: minmax(0, 1fr); max-width: 40em; }
   #demo-form:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .scene { grid-template-columns: minmax(0, 1fr); font-size: 15px; }
   .slides:not(.still) .col { grid-area: 1 / 1; transition: opacity .4s, transform .4s; }
@@ -250,6 +262,31 @@ dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: non
 </header>
 
 <main>
+  <section class="how" id="hoe-het-werkt"><div class="wrap">
+    <h2>Hoe het werkt</h2>
+    <p class="how-intro">Achter de chat, WhatsApp en de telefoon zit dezelfde AI-assistent. Hij beantwoordt je vraag direct en regelt zelf de volgende stap.</p>
+    <div class="how-grid">
+      <article class="how-col" aria-labelledby="how-telefonie">
+        <svg class="how-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"/></svg>
+        <h3 id="how-telefonie">Telefonie</h3>
+        <p>Bel ons en de AI-assistent neemt meteen op. Je vertelt in je eigen woorden wat je nodig hebt; een keuzemenu is niet nodig.</p>
+        <ul><li>Binnen openingstijden verbindt hij je door met de juiste afdeling.</li><li>Daarbuiten noteert hij je vraag, zodat een collega je terugbelt.</li><li>Wil je iets laten zien, dan stuurt hij je een WhatsApp-bericht om daar verder te gaan.</li></ul>
+      </article>
+      <article class="how-col" aria-labelledby="how-whatsapp">
+        <svg class="how-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM8.8 9.2c.3 2.5 2.5 4.7 5 5.1"/></svg>
+        <h3 id="how-whatsapp">WhatsApp</h3>
+        <p>Stuur ons een app en je praat met dezelfde assistent als in de chat en aan de telefoon.</p>
+        <ul><li>Stuur gerust een foto, screenshot of document mee.</li><li>Begin je in de websitechat, dan brengt een QR-code je naar WhatsApp.</li><li>Je vraag gaat mee, dus je hoeft niets opnieuw uit te leggen.</li></ul>
+      </article>
+      <article class="how-col" aria-labelledby="how-agent">
+        <svg class="how-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>
+        <h3 id="how-agent">De AI-agent</h3>
+        <p>Achter alle kanalen werkt één AI-agent. Hij beantwoordt vragen over Enreach Contact, DialoX, onze AI-oplossingen en Shomi, en zegt eerlijk dat hij een AI is.</p>
+        <ul><li>Weet hij iets niet zeker, dan zegt hij dat en schakelt hij een collega in.</li><li>Hij kiest zelf de juiste afdeling: Sales, Support, Administratie of Projecten.</li><li>Terugbelverzoeken en afspraken komen direct in de Inbox van ons team.</li></ul>
+      </article>
+    </div>
+  </div></section>
+
   <section class="wrap ask" id="vragen">
     <h2 data-i18n="askTitle">Waar kun je mee terecht?</h2>
     <p data-i18n="askIntro">Klik op een vraag. De chat gaat open en de vraag staat voor je klaar.</p>
