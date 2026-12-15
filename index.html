@@ -64,6 +64,15 @@ button { font: inherit; cursor: pointer; border: 0; }
 .how-col ul { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 10px; color: var(--grey); font-size: 17px; }
 .how-col li { position: relative; padding-left: 24px; }
 .how-col li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 5px 5px 1px 5px; background: var(--lilac); }
+/* Kolommen delen hun rijen (icoon, titel, tekst, drie punten), zodat alles naast elkaar op één lijn begint. */
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .how-grid { row-gap: 0; }
+    .how-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+    .how-col ul { grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+    .how-col li + li { margin-top: 10px; }
+  }
+}
 
 .ask { padding-block: clamp(64px, 9vw, 120px); }
 .ask > p { max-width: 36em; margin: 18px 0 48px; color: var(--grey); }
