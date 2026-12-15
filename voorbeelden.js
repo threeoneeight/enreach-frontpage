@@ -23,7 +23,7 @@ var EXAMPLES = {
     { left: ["Losse kanalen", "Telkens opnieuw"], role: "Chat, WhatsApp en telefoon",
       L: ["Mijn toestel geeft een foutmelding. Kan ik jullie een foto sturen?", "Foto’s kunnen niet in deze chat. Mail de helpdesk.", "Moet ik dan alles opnieuw uitleggen?", "Vermeld je vraag en klantnummer in de mail.", "Laat maar", "Reactietijd: 2 werkdagen."],
       R: ["Overstap naar WhatsApp", "Vervelend. Stuur je foto via WhatsApp, dan gaan we daar verder. Je vraag gaat mee.", { title: "Verder via WhatsApp", rows: [["Van", "Websitechat"], ["Naar", "WhatsApp"], ["Vraag", "Foutmelding toestel"]], foot: "Vraag meegenomen" }, "Foto verstuurd", "Welkom terug. Je vraag ging over de foutmelding op je toestel. Ik help je hier verder.", "Precies, top!"],
-      result: ["Klant begint opnieuw", "Gesprek loopt door"], list: ["Telkens opnieuw uitleggen", "Chat, WhatsApp en telefoon", "Je vraag verhuist mee", "Eén assistent, één gesprek"], tag: "De klant kiest het kanaal, het gesprek loopt door." }
+      result: ["Klant begint opnieuw", "Gesprek loopt door"], list: ["Telkens opnieuw uitleggen", "Chat, WhatsApp en telefoon", "Je vraag verhuist mee", "Eén AI Agent, één gesprek"], tag: "De klant kiest het kanaal, het gesprek loopt door." }
   ] },
   en: { agent: "AI Agent", grip: "Grip on the conversation", scenes: [
     { left: ["Menu bot", "Fixed flow"], role: "Natural conversation",
