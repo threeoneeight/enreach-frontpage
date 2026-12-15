@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Schaduwpagina: de gewone site plus de teksten uit "Wat mist". Nergens naar gelinkt. Staat los van /index.html. -->
+<meta name="description" content="De AI Agent van Enreach beantwoordt vragen via telefoon, chat en WhatsApp en regelt zelf de vervolgstap. Probeer het zelf of plan een demo.">
+<title data-i18n="title">Enreach AI Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #39006c;
+  --ink: #1c003a;
+  --violet: #7a17f8;
+  --lilac: #ac96ff;
+  --mist: #f9f9fc;
+  --grey: #54545a;
+  --bubble: 18px 18px 3px 18px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { font: 400 18px/1.55 Figtree, sans-serif; color: var(--ink); background: var(--mist); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+h1, h2 { font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4.4vw, 56px); color: var(--purple); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
+
+.hero { position: relative; overflow: hidden; background: var(--purple); color: #fff; }
+.hero :focus-visible { outline-color: #fff; }
+.swoosh { position: absolute; right: -7%; top: -12%; height: 128%; color: #fff; opacity: .07; pointer-events: none; }
+.topbar { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; }
+.bar { pointer-events: auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; border: 1px solid transparent; border-radius: 99px; transition: max-width .35s ease, margin-top .35s ease, padding .35s ease, background-color .25s, border-color .25s, box-shadow .25s; }
+.floating .bar { max-width: min(1040px, calc(100% - 24px)); margin-top: 14px; padding: 9px 12px 9px 26px; background: rgb(45 0 88 / .9); border-color: rgb(255 255 255 / .2); box-shadow: 0 12px 34px rgb(28 0 58 / .32); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.home { display: block; border-radius: 6px; }
+.mark { display: block; height: 46px; width: auto; }
+.logo { display: block; height: 40px; width: auto; }
+nav { display: flex; gap: clamp(16px, 2.3vw, 28px); white-space: nowrap; margin-left: auto; font-weight: 500; font-size: 17px; }
+nav a { text-decoration: none; padding: 8px 0; }
+nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.demo-tag { background: var(--lilac); color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.2; padding: 11px 20px; border-radius: 99px; white-space: nowrap; }
+.demo-tag:hover { background: #c3b3ff; }
+.menu-btn { display: none; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .14); color: #fff; }
+.menu-btn:hover { background: rgb(255 255 255 / .22); }
+.menu-btn .m-close, .menu-btn[aria-expanded="true"] .m-open { display: none; }
+.menu-btn[aria-expanded="true"] .m-close { display: inline; }
+.pitch { position: relative; padding-block: calc(90px + clamp(72px, 13vh, 150px)) clamp(88px, 16vh, 180px); }
+h1 { font-size: clamp(50px, 8.2vw, 108px); line-height: .95; max-width: 10.5em; }
+.pitch p { max-width: 33em; margin: 28px 0 36px; font-size: clamp(18px, 1.6vw, 21px); color: #e6dcff; }
+
+button { font: inherit; cursor: pointer; border: 0; }
+.start { background: var(--lilac); color: var(--ink); font-weight: 700; padding: 16px 28px; border-radius: var(--bubble); }
+.start:hover { background: #c3b3ff; }
+
+.how { background: #fff; padding-block: clamp(64px, 9vw, 120px); }
+.how-intro { max-width: 38em; margin: 18px 0 48px; color: var(--grey); }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
+.how-col { padding-top: 26px; border-top: 3px solid var(--lilac); }
+.how-icon { display: block; width: 56px; height: 56px; padding: 14px; margin-bottom: 20px; border-radius: var(--bubble); background: var(--purple); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.how-col h3 { font: 900 clamp(26px, 2.6vw, 32px)/1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; color: var(--purple); }
+.how-col p { margin-top: 12px; }
+.how-col ul { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 10px; color: var(--grey); font-size: 17px; }
+.how-col li { position: relative; padding-left: 24px; }
+.how-col li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 5px 5px 1px 5px; background: var(--lilac); }
+/* Kolommen delen hun rijen (icoon, titel, tekst, drie punten), zodat alles naast elkaar op één lijn begint. */
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .how-grid { row-gap: 0; }
+    .how-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+    .how-col ul { grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+    .how-col li + li { margin-top: 10px; }
+  }
+}
+
+.ask { padding-block: clamp(64px, 9vw, 120px); }
+.ask > p { max-width: 36em; margin: 18px 0 48px; color: var(--grey); }
+.topics { display: grid; gap: 40px; }
+.topic { display: grid; grid-template-columns: 220px 1fr; gap: 16px 32px; align-items: start; }
+.topic h3 { font-size: 20px; line-height: 1.3; padding-top: 13px; color: var(--purple); }
+.topic ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.q { text-align: left; background: #ebe5ff; color: var(--ink); padding: 13px 20px; border-radius: var(--bubble); line-height: 1.4; }
+.q:hover { background: #dcd1ff; }
+.q:active { background: var(--lilac); }
+
+.reach { padding-block: clamp(64px, 8vw, 104px); }
+.reach dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: 40px; }
+.reach dt { color: var(--grey); }
+.reach dd { margin: 0; }
+.reach dd.main { font-size: 24px; font-weight: 700; margin: 4px 0 8px; }
+.reach dd.main a, .reach dd.main button { color: var(--violet); background: none; padding: 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.reach dd:last-child { color: var(--grey); font-size: 17px; }
+
+.cta { display: inline-block; margin-top: auto; background: var(--purple); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: var(--bubble); }
+.cta:hover { background: #6400b5; }
+
+.examples { background: #fff; padding-block: clamp(64px, 8vw, 112px); }
+.ex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.slide-nav { color: var(--purple); display: flex; align-items: center; gap: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.slide-nav button { display: grid; place-items: center; width: 50px; height: 50px; background: var(--purple); color: #fff; border-radius: 50%; }
+.slide-nav button:hover:not(:disabled) { background: #6400b5; }
+.slide-nav button:disabled { background: #e6def6; color: #fff; cursor: default; }
+.ex-intro { max-width: 36em; margin-top: 18px; color: var(--grey); }
+.slides { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 32px; margin-top: 44px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slides figure { margin: 0; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; }
+
+.scene { position: relative; flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); font-size: 16px; line-height: 1.4; }
+.scene .col { position: relative; display: flex; flex-direction: column; min-width: 0; transition: opacity .5s; }
+/* Opgebouwd uit de elementen van de rest van de pagina: lila lijn, tekstballonnen en pictogrammen zoals bij Hoe het werkt. */
+.panel { flex: 1; display: flex; flex-direction: column; padding-top: 24px; border-top: 3px solid var(--lilac); }
+.old-side { border-top-color: #e0d6f2; }
+.p-head { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; }
+.badge { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--bubble); background: var(--purple); color: #fff; font-size: 14px; font-weight: 700; }
+.old-side .badge { background: #e6e0f0; color: #6b5a83; }
+.p-name { font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--purple); }
+.old-side .p-name { color: var(--ink); }
+.p-role { font-size: 15px; color: var(--grey); }
+.meter { display: none; }
+.p-body { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.row { position: relative; display: flex; }
+.r-user { justify-content: flex-end; }
+.msg { max-width: 86%; padding: 11px 18px; border-radius: 18px 18px 18px 3px; white-space: pre-line; }
+.r-user .msg { background: #ece8f2; border-radius: var(--bubble); }
+.ai-side .r-user .msg { background: var(--purple); color: #fff; }
+.r-grey .msg, .dots { background: var(--mist); box-shadow: inset 0 0 0 1px #e6e0f0; }
+.r-warn .msg { background: #fff1ec; color: #97330f; }
+.r-ai .msg { background: #ebe5ff; }
+.chip { display: flex; align-items: center; gap: 9px; padding: 2px 0; font-size: 15px; color: var(--grey); }
+.chip::before { content: ""; width: 10px; height: 10px; border-radius: 5px 5px 1px 5px; background: var(--lilac); }
+.card { width: min(100%, 470px); padding: 14px 18px 12px; background: var(--mist); border-top: 3px solid var(--lilac); border-radius: 0 0 18px 3px; font-size: 15px; }
+.c-title { font-weight: 700; color: var(--purple); padding-bottom: 8px; }
+.c-grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 16px; padding-bottom: 8px; }
+.c-row span { display: block; }
+.c-row span:first-child { font-size: 13.5px; color: var(--grey); }
+.c-foot { font-size: 14px; color: #6400b5; }
+.dots { position: absolute; left: 0; top: 0; display: flex; gap: 6px; padding: 16px 18px; border-radius: 18px 18px 18px 3px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: #a594c4; }
+.dots.on i { animation: hop .9s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .12s !important; }
+.dots i:nth-child(3) { animation-delay: .24s !important; }
+@keyframes hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+.result { margin-top: 22px; padding-top: 16px; border-top: 1px solid #e6e0f0; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--purple); white-space: pre-wrap; }
+.old-side .result { color: #b23a12; }
+.old-side .p-head, .old-side .p-body { transition: opacity .5s; }
+.old-side { transition: opacity .8s; }
+.old-side.gone { opacity: 0; }
+.old-side.lost .p-head, .old-side.lost .p-body { opacity: .5; }
+.caption { position: absolute; inset: 0; display: flex; align-items: center; padding-right: clamp(8px, 3vw, 44px); font-size: clamp(25px, 3vw, 39px); line-height: 1.22; font-weight: 700; color: var(--purple); text-wrap: balance; }
+.caption.on { transition: opacity .7s .45s; }
+.still .caption { position: static; padding: 18px 0 0; font-size: 19px; opacity: 1 !important; }
+.scene [data-at] { opacity: 0; }
+.scene [data-at].on { opacity: 1; }
+.scene .msg, .scene .chip, .scene .card, .scene .result { transform: translateY(12px); }
+.scene .msg.on, .scene .chip.on, .scene .card.on, .scene .result.on { transform: none; transition: opacity .35s ease-out, transform .35s ease-out; }
+.scene.ending .col { opacity: 0 !important; }
+.outro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; visibility: hidden; }
+.outro.on { visibility: visible; transition: opacity .5s .25s; }
+.o-list { list-style: none; padding: 0; display: grid; gap: 18px; color: var(--purple); }
+.o-list li { display: flex; align-items: center; gap: 18px; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.2; font-weight: 700; transform: translateX(-20px); }
+.o-list li.on { transform: none; transition: opacity .45s ease-out, transform .45s ease-out; }
+.o-list svg { flex: none; width: clamp(40px, 4vw, 48px); padding: 11px; border-radius: var(--bubble); background: var(--purple); fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.o-list .no { color: #b23a12; }
+.o-list .no span { text-decoration: line-through; text-decoration-thickness: 2px; }
+.o-list .no svg { background: #fff1ec; stroke: #b23a12; }
+.o-tag { max-width: 36em; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.4; color: var(--grey); }
+.o-tag.on { transition: opacity .5s; }
+
+.note { background: #ebe5ff; padding-block: 28px; font-size: 16px; }
+.note .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
+.note p { flex: 1 1 420px; max-width: 46em; }
+.note button { background: none; color: var(--purple); font-weight: 700; padding: 8px 0; text-decoration: underline; text-underline-offset: 5px; }
+
+footer { background: var(--purple); color: #fff; padding-block: 56px; }
+footer :focus-visible { outline-color: #fff; }
+.foot-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid rgb(255 255 255 / .18); }
+.copy { padding-top: 28px; font-size: 15px; color: rgb(255 255 255 / .85); }
+
+dialog { margin: auto; width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; border: 0; border-radius: 24px; padding: clamp(24px, 5vw, 44px); color: var(--ink); }
+dialog::backdrop { background: rgb(28 0 58 / .65); }
+dialog h2 { font-size: clamp(30px, 5vw, 42px); padding-right: 48px; outline: none; }
+.x { position: absolute; right: 18px; top: 18px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f0eafc; color: var(--purple); }
+.x:hover { background: #dcd1ff; }
+.intro { color: var(--grey); margin-top: 12px; }
+#demo-form:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+#demo-form h2, #demo-form .intro, .wide { grid-column: 1 / -1; }
+#demo-form .intro { margin: -4px 0 6px; }
+.field label { display: block; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.field input, .field textarea { width: 100%; font: inherit; color: inherit; background: #fff; padding: 11px 14px; border: 1.5px solid #8f7fa8; border-radius: 11px; }
+.field textarea { display: block; resize: vertical; min-height: 96px; }
+.pick { position: relative; }
+.pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.pick button { display: block; width: 100%; text-align: left; color: inherit; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2339006c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 20px; padding: 11px 40px 11px 14px; border: 1.5px solid #8f7fa8; border-radius: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick button:hover { border-color: var(--violet); }
+.pick button.empty { color: var(--grey); }
+.pick button:focus-visible, .pick button[aria-expanded="true"] { outline: 3px solid #c9b8ff; outline-offset: 0; border-color: var(--violet); }
+.pick ul { position: absolute; z-index: 5; inset: calc(100% + 8px) 0 auto; max-height: 287px; overflow-y: auto; overscroll-behavior: contain; scroll-margin: 12px; list-style: none; padding: 8px; background: #fff; border-radius: 14px; box-shadow: 0 14px 40px rgb(28 0 58 / .3), 0 0 0 1px #e3daf3; scrollbar-color: #c9b8ff transparent; scrollbar-width: thin; }
+.pick li { padding: 9px 14px; border-radius: 9px; cursor: pointer; line-height: 1.35; scroll-margin: 8px; }
+.pick li.active { background: #ebe5ff; }
+.pick li[aria-selected="true"] { background: var(--purple); color: #fff; font-weight: 700; }
+.pick li[aria-selected="true"].active { background: #6400b5; }
+.field input:focus, .field textarea:focus { outline: 3px solid #c9b8ff; outline-offset: 0; border-color: var(--violet); }
+.field [aria-invalid="true"] { border-color: #b3261e; }
+.err { color: #b3261e; font-size: 15px; line-height: 1.35; }
+.err:not(:empty) { margin-top: 5px; }
+.trap { position: absolute; left: -9999px; }
+.failed { background: #ffeee9; color: #8f1d16; padding: 12px 16px; border-radius: 11px; font-size: 16px; }
+#demo-form .cta { justify-self: start; margin-top: 4px; }
+.cta:disabled { background: #8f7fa8; cursor: progress; }
+#demo-wait:empty { display: none; }
+.small { font-size: 14.5px; color: var(--grey); }
+#demo-done .cta { margin-top: 28px; }
+.ok { width: 60px; padding: 13px; margin-bottom: 18px; border-radius: 50%; background: var(--violet); fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.toast { position: fixed; left: 24px; bottom: 24px; max-width: min(420px, calc(100vw - 120px)); background: var(--ink); color: #fff; padding: 14px 20px; border-radius: 18px 18px 18px 3px; font-size: 16px; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; z-index: 20; }
+.toast.on { visibility: visible; opacity: 1; }
+
+@media (max-width: 1080px) {
+  .p-head { flex-wrap: wrap; }
+  .meter { width: 100%; }
+}
+@media (max-width: 760px) {
+  .how-grid { grid-template-columns: minmax(0, 1fr); max-width: 40em; }
+  #demo-form:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .scene { grid-template-columns: minmax(0, 1fr); font-size: 15px; }
+  .slides:not(.still) .col { grid-area: 1 / 1; transition: opacity .4s, transform .4s; }
+  .slides:not(.still) .scene:not(.second) .col:nth-child(2) { opacity: 0; transform: translateX(24px); }
+  .slides:not(.still) .scene.second .col:nth-child(1) { opacity: 0; transform: translateX(-24px); }
+  .card { padding-inline: 14px; font-size: 14px; }
+  .msg { max-width: 92%; }
+  .c-grid { gap: 6px 10px; }
+  .o-list li { gap: 16px; }
+  .bar { flex-wrap: wrap; gap: 10px 16px; }
+  .bar { position: relative; flex-wrap: nowrap; }
+  .demo-tag { margin-left: auto; }
+  .menu-btn { display: grid; }
+  nav { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; flex-direction: column; gap: 2px; padding: 8px; font-size: 17px; background: #2d0058; border: 1px solid rgb(255 255 255 / .18); border-radius: 22px; box-shadow: 0 16px 40px rgb(28 0 58 / .4); }
+  nav.open { display: flex; }
+  nav a { padding: 13px 16px; border-radius: 14px; }
+  nav a:hover { background: rgb(255 255 255 / .1); text-decoration: none; }
+  .pitch { padding-top: calc(92px + clamp(40px, 8vh, 80px)); }
+  .demo-tag { font-size: clamp(13.5px, 4.1vw, 16px); padding-inline: clamp(12px, 4vw, 18px); }
+  .bar .logo { height: clamp(34px, 10vw, 40px); }
+  .floating .bar { gap: 10px; margin-top: 10px; padding: 6px 6px 6px 14px; }
+  .floating .home { flex: none; width: 34px; overflow: hidden; }
+  .floating .home .logo { margin-left: -3px; }
+  .floating .demo-tag { padding: 11px 14px; font-size: 14px; }
+  .floating .demo-tag span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .floating .demo-tag::after { content: attr(data-short); }
+  .topic { grid-template-columns: 1fr; gap: 8px; }
+  .reach dl { grid-template-columns: 1fr; }
+  .swoosh { right: -60%; }
+}
+@media (max-width: 345px) {
+  .demo-tag span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .demo-tag::after { content: attr(data-short); }
+}
+
+/* ---- Alleen op /testende ---- */
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.btns .cta { margin-top: 0; }
+.start, .cta, .line { line-height: 1.4; padding: 14px 26px; border-radius: var(--bubble); font-weight: 700; border: 2px solid transparent; }
+.line { background: none; color: var(--purple); border-color: var(--purple); text-decoration: none; }
+.line:hover { background: #ebe5ff; }
+.hero .line, .buyers .line, .last .line { color: #fff; border-color: rgb(255 255 255 / .65); }
+.hero .line:hover, .buyers .line:hover, .last .line:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
+/* Nog in te vullen tekst: bewust zichtbaar, zodat er niets ongemerkt blijft staan. */
+.todo { background: #fff6d6; color: #5c4300; box-shadow: 0 0 0 1.5px #d9a900; border-radius: 4px; padding: 0 .3em; font-style: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sec { padding-block: clamp(64px, 9vw, 120px); }
+.white { background: #fff; }
+.lead { max-width: 36em; margin-top: 18px; color: var(--grey); }
+.sec h3 { font-size: 20px; line-height: 1.3; color: var(--purple); }
+
+.pitch { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 40px clamp(32px, 5vw, 80px); }
+h1 { font-size: clamp(48px, 6.3vw, 86px); }
+.talk { display: grid; gap: 12px; font-size: 17px; line-height: 1.4; }
+.talk p { position: relative; margin: 0; max-width: 88%; padding: 13px 20px; font-size: inherit; color: var(--ink); background: #fff; border-radius: 18px 18px 18px 3px; justify-self: start; }
+.talk p.me { justify-self: end; background: var(--lilac); border-radius: var(--bubble); }
+.talk.play p { opacity: 0; transform: translateY(12px); }
+.talk.play p.on { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .35s ease-out; }
+
+.ex-cta { margin-top: 44px; }
+
+.buyers { background: var(--purple); color: #fff; }
+.buyers h2, .buyers h3, .last h2 { color: #fff; }
+.buyers :focus-visible, .last :focus-visible { outline-color: #fff; }
+.buyers .lead, .last .lead { color: #e6dcff; }
+.b-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px clamp(32px, 5vw, 72px); align-items: center; }
+.b-top .btns { margin-top: 32px; }
+.points { list-style: none; padding: 0; margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 4vw, 56px); }
+.points li { padding-top: 20px; border-top: 3px solid var(--lilac); }
+.points p { margin-top: 8px; font-size: 17px; color: #e6dcff; }
+
+.inbox { margin: 0; }
+.inbox figcaption { margin-top: 12px; font-size: 14.5px; color: #cdbdf0; }
+.i-win { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 17fr); background: #fff; color: var(--ink); border-radius: 18px 18px 3px 18px; overflow: hidden; font-size: 14.5px; line-height: 1.4; }
+.i-list { background: var(--mist); border-right: 1px solid #e6e0f0; }
+.i-list b, .i-list span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.i-list > * { padding: 13px 16px; border-bottom: 1px solid #e6e0f0; }
+.i-title { font-size: 17px; font-weight: 700; color: var(--purple); }
+.i-list span { color: var(--grey); font-size: 13.5px; }
+.i-list .now { background: #ebe5ff; }
+.i-note { padding: 18px 22px 22px; }
+.i-note dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 12px 0 14px; }
+.i-note dt { color: var(--grey); }
+.i-note dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.i-q { padding-top: 12px; border-top: 1px solid #e6e0f0; }
+.i-q b { display: block; }
+.i-tag { display: inline-block; margin-top: 14px; padding: 5px 12px; background: var(--purple); color: #fff; border-radius: 99px; font-size: 13.5px; font-weight: 700; }
+
+.logos { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.logos li { display: grid; place-items: center; min-height: 92px; padding: 12px; text-align: center; border: 1.5px dashed #d9a900; border-radius: var(--bubble); background: #fffbeb; color: #5c4300; font-size: 16px; }
+.proof { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 88px); margin-top: 56px; align-items: start; }
+blockquote { margin: 0; padding: 26px 30px; background: #ebe5ff; border-radius: 18px 18px 18px 3px; font-size: clamp(20px, 2vw, 25px); line-height: 1.5; font-weight: 500; }
+.who { margin-top: 18px; line-height: 1.8; }
+.stats { list-style: none; padding: 0; }
+.stats li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 18px; align-items: center; padding-block: 16px; border-top: 1px solid #e0d6f2; }
+.stats li:first-child { border-top: 3px solid var(--lilac); }
+.stats b { font: 900 clamp(34px, 3.4vw, 44px)/1.1 "Barlow Semi Condensed", "Arial Narrow", sans-serif; color: var(--purple); }
+.stats li { grid-template-columns: 110px minmax(0, 1fr); }
+
+.sectors { margin-top: 44px; }
+.sectors div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 32px; padding-block: 20px; border-top: 1px solid #dcd3ec; }
+.sectors dt { font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--purple); }
+.sectors dd { margin: 0; max-width: 38em; }
+.more { display: inline-block; margin-top: 28px; color: var(--purple); font-weight: 700; text-underline-offset: 5px; }
+
+.steps { list-style: none; counter-reset: s; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 40px); }
+.steps li { counter-increment: s; padding-top: 22px; border-top: 3px solid var(--lilac); }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: var(--bubble); background: var(--purple); color: #fff; font-weight: 700; font-size: 20px; }
+.steps p { margin-top: 8px; color: var(--grey); font-size: 17px; }
+.soon { margin-top: 36px; font-size: 20px; font-weight: 700; color: var(--purple); }
+.cost { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px clamp(32px, 6vw, 88px); align-items: start; }
+.cost .btns { margin-top: 24px; }
+
+.trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 36px clamp(32px, 6vw, 88px); align-items: start; }
+.trust ul { list-style: none; padding: 0; }
+.trust li { padding-block: 20px; border-top: 1px solid #dcd3ec; }
+.trust li:first-child { border-top: 3px solid var(--lilac); }
+.trust li p { margin-top: 4px; max-width: 40em; }
+
+.last { background: var(--purple); color: #fff; }
+.last h2 { max-width: 16em; }
+.last .btns { margin-top: 32px; }
+.say { background: none; color: #fff; padding: 12px 4px; text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 980px) {
+  .b-top, .trust, .cost, .proof { grid-template-columns: minmax(0, 1fr); }
+  .points, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pitch { grid-template-columns: minmax(0, 1fr); }
+  .talk { max-width: 520px; }
+}
+@media (max-width: 760px) {
+  .sectors div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .points, .steps { grid-template-columns: minmax(0, 1fr); }
+  .i-win { grid-template-columns: minmax(0, 1fr); }
+  .i-list { display: none; }
+  .talk { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast, .bar { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <svg class="swoosh" viewBox="11 11 110 110" aria-hidden="true"><path fill="currentColor" d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/></svg>
+  <div class="topbar"><div class="wrap bar">
+    <a class="home" href="#top" aria-label="Enreach, naar boven" data-i18n-label="top"><svg class="logo" viewBox="0 0 440 132" aria-hidden="true"><g fill="#fff"><path d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/><path d="M180.6,70h-25.3c0.6,4.3,4,7.3,8.9,7.3c3.8,0,6.8-1.3,9.2-4c0.3-0.3,0.8-0.3,1.1,0l5.9,5.6 c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.6-9.5,6.9-16,6.9c-6.1,0-11-1.9-14.9-5.6c-4-3.8-5.9-8.7-5.9-14.9c0-6.1,1.8-11.1,5.4-15 c3.6-4,8.3-6,14-6c6.1,0,10.7,2,14,6.1c3.3,4,5,8.8,5,14.2l0,1.9C182.1,69.4,181.4,70,180.6,70z M155.9,62.4h14.2 c-0.2-3.3-2.9-5.9-6.7-5.9C159.2,56.5,156.6,58.9,155.9,62.4z"/><path d="M198,86.9H188c-0.4,0-0.8-0.3-0.8-0.8v-38c0-0.4,0.3-0.8,0.8-0.8h9.8c0.4,0,0.8,0.3,0.8,0.8 v2c2.6-2.5,5.7-3.7,9.4-3.7c9.8,0,16.1,6.5,16.1,17.5v22.2c0,0.4-0.3,0.8-0.8,0.8h-10c-0.4,0-0.8-0.3-0.8-0.8V64.8 c0-4.5-2.1-7.7-6.5-7.7c-4.8,0-7.3,3.4-7.3,10.1v19C198.7,86.6,198.4,86.9,198,86.9z"/><path d="M254,56.4c0,0.8-0.7,1.5-1.5,1.5h-0.3c-6.7,0-11,4.4-11,12.4v15.8c0,0.4-0.3,0.8-0.8,0.8 h-9.9c-0.4,0-0.8-0.3-0.8-0.8v-38c0-0.4,0.3-0.8,0.8-0.8h9.8c0.4,0,0.8,0.3,0.8,0.8v2.8c2.3-2.7,5.6-4.1,9.8-4.1 c0.9,0,1.7,0,2.3,0c0.4,0,0.7,0.3,0.7,0.8C254,49.3,254,54,254,56.4z"/><path d="M331.1,50v-1.9c0-0.4,0.3-0.8,0.8-0.8h10c0.4,0,0.8,0.3,0.8,0.8v38c0,0.4-0.3,0.8-0.8,0.8 h-10c-0.4,0-0.8-0.3-0.8-0.8V84c-3.1,2.5-6.7,3.8-11,3.8c-5.7,0-10.7-1.9-14.7-5.9s-6.1-8.9-6.1-14.8c0-5.9,2-10.8,6.1-14.8 c4-4,9-6,14.7-6C324.9,46.4,328.5,47.6,331.1,50z M328.3,74.1c1.9-2,2.8-4.4,2.8-7.2c0-5.5-4-9.8-10.1-9.8c-2.8,0-5.2,1-7,2.9 c-1.9,1.9-2.7,4.3-2.7,6.9c0,2.7,1,5.1,2.8,7.1c1.9,2,4.2,3.1,6.9,3.1C324,77.1,326.4,76.1,328.3,74.1z"/><path d="M384.5,78.4c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.8-9.6,7.3-16.5,7.3c-6,0-11-1.9-14.9-5.9 c-4-4-6-8.9-6-14.8c0-5.9,2-10.8,6-14.8c4-4,9-6,14.9-6c5.8,0,11,2.3,15.5,6.8c0.6,0.6,0.6,1.6,0,2.2l-6.1,5.9 c-0.3,0.3-0.8,0.3-1.1,0c-2.4-2.7-5-4-7.9-4c-5.5,0-9.6,4.1-9.6,9.9c0,5.8,4.1,9.9,9.6,9.9c3.3,0,6.2-1.5,8.7-4.5 c0.3-0.3,0.8-0.4,1.1-0.1L384.5,78.4z"/><path d="M401,86.9H391c-0.4,0-0.8-0.3-0.8-0.8V31.1c0-0.4,0.3-0.8,0.8-0.8h9.9 c0.4,0,0.8,0.3,0.8,0.8v18.5c2.3-2.2,5.4-3.2,9.2-3.2c9.8,0,16.1,6.5,16.1,17.5v22.2c0,0.4-0.3,0.8-0.8,0.8h-10 c-0.4,0-0.8-0.3-0.8-0.8V64.8c0-4.5-2.1-7.7-6.5-7.7c-4.8,0-7.3,3.4-7.3,10.1v19C401.7,86.6,401.4,86.9,401,86.9z"/><path d="M294,70h-25.3c0.6,4.3,4,7.3,8.9,7.3c3.8,0,6.8-1.3,9.2-4c0.3-0.3,0.8-0.3,1.1,0l5.9,5.6 c0.6,0.6,0.6,1.5,0.1,2.1c-4.2,4.6-9.5,6.9-16,6.9c-6.1,0-11-1.9-14.9-5.6c-4-3.8-5.9-8.7-5.9-14.9c0-6.1,1.8-11.1,5.4-15 c3.6-4,8.3-6,14-6c6.1,0,10.7,2,14,6.1c3.3,4,5,8.8,5,14.2l0,1.9C295.5,69.4,294.9,70,294,70z M269.3,62.4h14.2 c-0.2-3.3-2.9-5.9-6.7-5.9C272.7,56.5,270,58.9,269.3,62.4z"/></g></svg></a>
+    <nav id="hoofdmenu" aria-label="Hoofdmenu"><a href="#hoe-het-werkt">Functies</a><a href="#vragen" data-i18n="navQuestions">Vragen</a><a href="#voorbeelden" data-i18n="examples">Voorbeelden</a><a href="#contact" data-i18n="navContact">Proberen</a></nav>
+    <button class="demo-tag" type="button" data-demo data-short="Demo"><span data-i18n="demo">Plan een demo</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu openen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div></div>
+  <div class="wrap pitch">
+    <div>
+    <h1 data-i18n="h1">Stel je vraag, krijg direct antwoord</h1>
+    <p data-i18n="pitch">De AI Agent van Enreach beantwoordt vragen over onze telefonie, DialoX en AI-oplossingen. Heb je een collega nodig, dan regelt hij een terugbelverzoek of afspraak.</p>
+    <div class="btns"><button class="start" type="button" data-demo>Plan een demo</button><button class="line" type="button" data-open>Probeer het zelf</button></div>
+    </div>
+    <div class="talk" role="img" aria-label="Voorbeeldgesprek: een bezoeker vraagt of de AI Agent ook 's avonds opneemt en krijgt direct antwoord en een terugbelnotitie.">
+      <p class="me">Kunnen jullie ook ’s avonds onze telefoon beantwoorden?</p>
+      <p>Ja. De AI Agent beantwoordt telefoon, chat en WhatsApp, ook ’s avonds en in het weekend. Zal ik een terugbelnotitie maken voor Sales?</p>
+      <p class="me">Graag. Lisa Bakker, 06 12345678</p>
+      <p>Staat genoteerd. Een collega van Sales belt je terug op 06 12345678.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="how" id="hoe-het-werkt"><div class="wrap">
+    <h2>Functies van de AI Agent</h2>
+    <p class="how-intro">Achter de chat, WhatsApp en de telefoon zit dezelfde AI Agent. Hij beantwoordt je vraag direct en regelt zelf de volgende stap.</p>
+    <div class="how-grid">
+      <article class="how-col" aria-labelledby="how-telefonie">
+        <svg class="how-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"/></svg>
+        <h3 id="how-telefonie">Telefonie</h3>
+        <p>Bel ons en de AI Agent neemt meteen op. Je vertelt in je eigen woorden wat je nodig hebt; een keuzemenu is niet nodig.</p>
+        <ul><li>Binnen openingstijden verbindt hij je door met de juiste afdeling.</li><li>Daarbuiten noteert hij je vraag, zodat een collega je terugbelt.</li><li>Wil je iets laten zien, dan stuurt hij je een WhatsApp-bericht om daar verder te gaan.</li></ul>
+      </article>
+      <article class="how-col" aria-labelledby="how-whatsapp">
+        <svg class="how-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM8.8 9.2c.3 2.5 2.5 4.7 5 5.1"/></svg>
+        <h3 id="how-whatsapp">WhatsApp</h3>
+        <p>Stuur ons een app en je praat met dezelfde AI Agent als in de chat en aan de telefoon.</p>
+        <ul><li>Stuur gerust een foto, screenshot of document mee.</li><li>Begin je in de websitechat, dan brengt een QR-code je naar WhatsApp.</li><li>Je vraag gaat mee, dus je hoeft niets opnieuw uit te leggen.</li></ul>
+      </article>
+      <article class="how-col" aria-labelledby="how-agent">
+        <svg class="how-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg>
+        <h3 id="how-agent">AI Agent</h3>
+        <p>Achter alle kanalen werkt één AI Agent. Hij beantwoordt vragen over Enreach Contact, DialoX, onze AI-oplossingen en Shomi, en zegt eerlijk dat hij een AI is.</p>
+        <ul><li>Weet hij iets niet zeker, dan zegt hij dat en schakelt hij een collega in.</li><li>Hij kiest zelf de juiste afdeling: Sales, Support, Administratie of Projecten.</li><li>Terugbelverzoeken en afspraken komen direct in de Inbox van ons team.</li></ul>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="wrap ask" id="vragen">
+    <h2 data-i18n="askTitle">Vragen die je kunt stellen</h2>
+    <p data-i18n="askIntro">Klik op een vraag. De chat gaat open en de vraag staat voor je klaar.</p>
+    <div class="topics">
+      <div class="topic"><h3 data-i18n="topic1">Producten</h3><ul>
+        <li><button class="q" type="button" data-i18n="q1">Wat doet Enreach?</button></li>
+        <li><button class="q" type="button" data-i18n="q2">Wat kan de Smart Receptionist?</button></li>
+        <li><button class="q" type="button" data-i18n="q3">Wat is Shomi?</button></li>
+        <li><button class="q" type="button">Wat kan AI mij besparen met 10 medewerkers?</button></li>
+      </ul></div>
+      <div class="topic"><h3 data-i18n="topic2">Hulp bij gebruik</h3><ul>
+        <li><button class="q" type="button" data-i18n="q4">Hoe stel ik mijn voicemail in?</button></li>
+        <li><button class="q" type="button" data-i18n="q5">Hoe koppel ik WhatsApp aan DialoX?</button></li>
+        <li><button class="q" type="button" data-i18n="q6">Ik kan niet inloggen in de app</button></li>
+      </ul></div>
+      <div class="topic"><h3 data-i18n="topic3">Contact met een collega</h3><ul>
+        <li><button class="q" type="button" data-i18n="q7">Kan iemand mij terugbellen over een factuur?</button></li>
+        <li><button class="q" type="button" data-i18n="q8">Ik wil graag een demo inplannen</button></li>
+        <li><button class="q" type="button" data-i18n="q9">Kan ik verder via WhatsApp?</button></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="examples" id="voorbeelden"><div class="wrap">
+    <div class="ex-head">
+      <h2 id="ex-title" data-i18n="examples">Voorbeelden van gesprekken</h2>
+      <div class="slide-nav">
+      <button type="button" data-step="-1" aria-label="Vorig voorbeeld" data-i18n-label="prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="slide-count" aria-live="polite">1 / 3</span>
+      <button type="button" data-step="1" aria-label="Volgend voorbeeld" data-i18n-label="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ex-intro">Hetzelfde gesprek twee keer: links met een vaste route, rechts met de AI Agent van Enreach.</p>
+    </div>
+    <div class="slides" tabindex="0" role="group" aria-labelledby="ex-title">
+      <figure>
+        <div class="scene"></div>
+        <figcaption data-i18n="v1Text">Een keuzemenu loopt vast. De AI Agent herkent zelf de juiste afdeling en regelt de terugbelnotitie.</figcaption>
+      </figure>
+      <figure>
+        <div class="scene"></div>
+        <figcaption data-i18n="v2Text">Ook na sluitingstijd komt een aanvraag bij het juiste team terecht.</figcaption>
+      </figure>
+      <figure>
+        <div class="scene"></div>
+        <figcaption data-i18n="v3Text">De klant wisselt van kanaal en hoeft niets opnieuw uit te leggen.</figcaption>
+      </figure>
+    </div>
+    <div class="btns ex-cta"><button class="cta" type="button" data-demo>Plan een demo</button></div>
+  </div></section>
+
+  <section class="sec buyers" id="voor-jouw-bedrijf"><div class="wrap">
+    <div class="b-top">
+      <div>
+        <h2>Dit kan jouw klantenservice ook</h2>
+        <p class="lead">Wat je hier ziet, zetten we ook voor jouw bedrijf neer. Op jouw kennis, met jouw afdelingen en in jouw Inbox.</p>
+        <div class="btns"><button class="start" type="button" data-demo>Plan een demo</button><button class="line" type="button" data-open>Probeer het zelf</button></div>
+      </div>
+      <figure class="inbox">
+        <div class="i-win">
+          <div class="i-list" aria-hidden="true">
+            <div class="i-title">Inbox</div>
+            <div class="now"><b>Lisa Bakker</b><span>Terugbelnotitie · Sales</span></div>
+            <div><b>Mark Jansen</b><span>Terugbelnotitie · Projecten</span></div>
+            <div><b>Sanne de Wit</b><span>Foto via WhatsApp · Support</span></div>
+          </div>
+          <div class="i-note">
+            <p class="i-title">Terugbelnotitie</p>
+            <dl><dt>Naam</dt><dd>Lisa Bakker</dd><dt>Bedrijf</dt><dd>Bakker Installaties</dd><dt>Telefoon</dt><dd>06 12345678</dd><dt>Afdeling</dt><dd>Sales</dd><dt>Kanaal</dt><dd>Websitechat</dd></dl>
+            <p class="i-q"><b>Vraag</b>Wil weten of de AI Agent ook ’s avonds de telefoon kan beantwoorden en wil daar graag een demo van.</p>
+            <span class="i-tag">Terugbellen</span>
+          </div>
+        </div>
+        <figcaption>Zo komt een vraag bij je team binnen. Voorbeeld met verzonnen gegevens.</figcaption>
+      </figure>
+    </div>
+    <ul class="points">
+      <li><h3>Altijd bereikbaar</h3><p>Telefoon, chat en WhatsApp worden direct beantwoord, ook ’s avonds en in het weekend.</p></li>
+      <li><h3>Geen gemiste vragen</h3><p>Kan de AI Agent iets niet zelf oplossen, dan zet hij het door of maakt hij een terugbelnotitie. Elke vraag krijgt een vervolg.</p></li>
+      <li><h3>Minder werk voor je team</h3><p>Veelgestelde vragen beantwoordt de AI Agent zelf. Je team krijgt alleen wat echt een mens nodig heeft, en de vraag staat er al bij.</p></li>
+      <li><h3>Eén AI Agent voor alle kanalen</h3><p>Je bouwt het één keer en het werkt overal.</p></li>
+      <li><h3>In de taal van je klant</h3><p>Nederlands, Engels, Duits, Frans en Spaans.</p></li>
+      <li><h3>Jij houdt de regie</h3><p>Neemt een collega het gesprek over, dan stopt de AI Agent vanzelf.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="sec white" id="klanten"><div class="wrap">
+    <h2>Zij gingen je voor</h2>
+    <ul class="logos"><li>[Logo klant 1]</li><li>[Logo klant 2]</li><li>[Logo klant 3]</li><li>[Logo klant 4]</li></ul>
+    <div class="proof">
+      <div>
+        <blockquote><span class="todo">[Korte quote van de klant, bijvoorbeeld over minder gemiste bellers.]</span></blockquote>
+        <p class="who"><b class="todo">[Installatiebedrijf]</b><br><span class="todo">[Naam, functie]</span></p>
+      </div>
+      <ul class="stats">
+        <li><b><span class="todo">[x]%</span></b><span>van de vragen beantwoordt de AI Agent zelf</span></li>
+        <li><b><span class="todo">[x]</span></b><span>terugbelnotities per maand, met alle gegevens er al bij</span></li>
+        <li><b>24/7</b><span>bereikbaar via telefoon, chat en WhatsApp</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="sec" id="branches"><div class="wrap">
+    <h2>Voor elke klantenservice</h2>
+    <dl class="sectors">
+      <div><dt>Installatie en techniek</dt><dd>Storingen melden, een monteur laten terugbellen of foto’s van de ketel sturen via WhatsApp.</dd></div>
+      <div><dt>Zakelijke dienstverlening</dt><dd>Vragen over facturen, contracten en afspraken, en doorzetten naar de juiste afdeling.</dd></div>
+      <div><dt>Sport en evenementen</dt><dd>Vragen over kaarten, abonnementen en de fanshop, ook op wedstrijddagen.</dd></div>
+      <div><dt>Recycling en logistiek</dt><dd>Ophaalmomenten, tarieven en aanmeldingen, ook buiten kantooruren.</dd></div>
+    </dl>
+    <a class="more" href="#voorbeelden">Bekijk alle voorbeelden</a>
+  </div></section>
+
+  <section class="sec white" id="live"><div class="wrap">
+    <h2>Zo ben je live</h2>
+    <ol class="steps">
+      <li><h3>Kennismaken</h3><p>We bekijken welke vragen je klanten stellen en hoe je team ze opvolgt.</p></li>
+      <li><h3>Inrichten</h3><p>Wij vullen de kennis van de AI Agent en stellen je afdelingen, openingstijden en kanalen in.</p></li>
+      <li><h3>Testen</h3><p>Jij test met je eigen vragen. Wij passen het aan tot het klopt.</p></li>
+      <li><h3>Live</h3><p>Je klanten krijgen direct antwoord. Jouw team werkt in de Inbox.</p></li>
+    </ol>
+    <p class="soon">Gemiddeld ben je in <span class="todo">[x weken]</span> live.</p>
+    <div class="cost" id="kosten">
+      <h2>Wat kost het?</h2>
+      <div>
+        <p>De AI Agent is er vanaf <span class="todo">[€ x per maand]</span>. De prijs hangt af van het aantal kanalen en gesprekken. Plan een demo voor een prijs op maat.</p>
+        <div class="btns"><button class="cta" type="button" data-demo>Plan een demo</button><span class="todo">[Bekijk de pakketten: link invullen]</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="vertrouwen"><div class="wrap trust">
+    <h2>Veilig en eerlijk</h2>
+    <ul>
+      <li><h3>Eerlijk over AI</h3><p>De AI Agent zegt altijd dat hij een AI is als je dat vraagt.</p></li>
+      <li><h3>Verzint niets</h3><p>Hij antwoordt alleen uit de kennis die jij hebt goedgekeurd. Weet hij iets niet, dan zegt hij dat en biedt hij hulp van een collega aan.</p></li>
+      <li><h3>Kwaliteit in beeld</h3><p>Gesprekken waarin de AI Agent vaag was of in herhaling viel, krijgen automatisch een label. Zo kun je ze snel terugvinden en verbeteren.</p></li>
+      <li><h3>Privacy</h3><p><span class="todo">[Laten controleren: DialoX wordt gehost in Europese datacenters. Gegevens worden verwerkt volgens de AVG.]</span></p></li>
+      <li><h3>EU AI Act</h3><p><span class="todo">[Laten controleren: sinds 2 augustus 2026 moeten mensen weten dat ze met een AI praten. De AI Agent meldt dat aan het begin van elk gesprek.]</span></p></li>
+    </ul>
+  </div></section>
+
+  <section class="reach white" id="contact"><div class="wrap">
+    <h2 data-i18n="reachTitle">Proberen kan op drie manieren</h2>
+    <dl>
+      <div><dt>Chat</dt><dd class="main"><button type="button" data-open data-i18n="start">Start gesprek</button></dd><dd data-i18n="chatInfo">Hier op de website, ook buiten kantooruren.</dd></div>
+      <div><dt>WhatsApp</dt><dd class="main"><a href="https://wa.me/31362090390" target="_blank" rel="noopener" data-i18n="waAction">Verstuur een app</a></dd><dd data-i18n="waInfo">Handig als je een foto of document wilt sturen.</dd></div>
+      <div><dt data-i18n="phone">Telefoon</dt><dd class="main"><a href="tel:+31337115606" data-i18n="phoneAction">Bel ons</a></dd><dd data-i18n="phoneInfo">Je krijgt de AI Agent direct aan de lijn.</dd></div>
+    </dl>
+  </div></section>
+  <section class="sec last" id="demo-plannen"><div class="wrap">
+    <h2>Zelf zien wat de AI Agent voor jou doet?</h2>
+    <p class="lead">In een demo van 30 minuten laten we zien hoe het werkt met jouw vragen en jouw afdelingen.</p>
+    <div class="btns"><button class="start" type="button" data-demo>Plan een demo</button><button class="say" type="button" data-ask="Ik wil graag een demo inplannen">Of laat het de AI Agent regelen</button></div>
+  </div></section>
+  <aside class="note"><div class="wrap">
+    <p data-i18n="note">Vraag je in de chat om een terugbelverzoek of een afspraak, dan komt die direct bij ons team terecht. Op werkdagen tussen 09:00 en 17:00 kun je ook meteen een collega spreken.</p>
+    <button type="button" data-reset data-i18n="restart">Begin een nieuw gesprek</button>
+  </div></aside>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-top">
+    <a class="home" href="#top" aria-label="Enreach, naar boven" data-i18n-label="top"><svg class="mark" viewBox="11 11 110 110" aria-hidden="true"><path fill="#fff" d="M117,70l-10.2,0c-1.2,0-2.1,0.9-2.2,2.1c-1.5,16.2-12.2,24.2-15.8,27 c-8.8,6.6-25.7,9.3-33.7-4.9c6.4-0.7,14.4-3.4,22.6-8.7c11.8-7.6,16.6-21.6,9.2-33.4c-9.9-15.8-28.6-11.1-37-4.7 c-6.3,4.8-10.2,11-5.1,15.7c6.4,5.8,14.7-3.9,20.1-5.8c4.1-1.5,7-0.6,9.2,2.5c2.5,3.5,2,8.1-2.5,12c-7,6-28.1,15.3-40.3-0.5 c-7.6-9.8-3.1-27.3,10.8-37c5.7-4,12-6.3,18-6.7c1.2-0.1,2.1-1.1,2.1-2.2l0-10.2c0-1.3-1.1-2.3-2.3-2.2c-8.8,0.5-18,3.6-26.2,9.4 C13.3,36.7,6.8,62.4,19.2,79.8C24,86.5,31,91,38.9,93.1c2.1,7.9,6.6,14.9,13.3,19.7c13.7,9.7,32.7,7.9,47.1-3.4 c11.2-8.8,18.9-22.1,19.9-37.1C119.3,71.1,118.2,70,117,70z"/></svg></a>
+  </div>
+  <p class="copy">&copy; 2026 Copyright Enreach</p>
+</div></footer>
+
+<dialog id="demo" aria-labelledby="demo-title">
+  <button type="button" class="x" data-close data-i18n-label="close" aria-label="Sluiten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <form id="demo-form" novalidate>
+    <h2 id="demo-title" data-i18n="demo">Plan een demo</h2>
+    <p class="intro" data-i18n="demoIntro">Laat je gegevens achter, dan nemen we contact met je op om een moment te kiezen. Alle velden zijn verplicht.</p>
+    <div class="field"><label for="d-voornaam" data-i18n="first">Voornaam</label><input id="d-voornaam" name="voornaam" type="text" autocomplete="given-name" maxlength="120" required aria-describedby="d-voornaam-error"><p class="err" id="d-voornaam-error"></p></div>
+    <div class="field"><label for="d-achternaam" data-i18n="last">Achternaam</label><input id="d-achternaam" name="achternaam" type="text" autocomplete="family-name" maxlength="120" required aria-describedby="d-achternaam-error"><p class="err" id="d-achternaam-error"></p></div>
+    <div class="field"><label for="d-bedrijf" data-i18n="company">Bedrijfsnaam</label><input id="d-bedrijf" name="bedrijf" type="text" autocomplete="organization" maxlength="120" required aria-describedby="d-bedrijf-error"><p class="err" id="d-bedrijf-error"></p></div>
+    <div class="field"><label for="d-provincie" data-i18n="province">Provincie</label><select id="d-provincie" name="provincie" required aria-describedby="d-provincie-error"><option value="" data-i18n="chooseProvince">Kies een provincie</option><option>Drenthe</option><option>Flevoland</option><option>Friesland</option><option>Gelderland</option><option>Groningen</option><option>Limburg</option><option>Noord-Brabant</option><option>Noord-Holland</option><option>Overijssel</option><option>Utrecht</option><option>Zeeland</option><option>Zuid-Holland</option></select><p class="err" id="d-provincie-error"></p></div>
+    <div class="field"><label for="d-telefoon" data-i18n="tel">Telefoonnummer</label><input id="d-telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="120" required aria-describedby="d-telefoon-error"><p class="err" id="d-telefoon-error"></p></div>
+    <div class="field"><label for="d-email" data-i18n="mail">E-mailadres</label><input id="d-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="d-email-error"><p class="err" id="d-email-error"></p></div>
+    <div class="field wide"><label for="d-bericht" data-i18n="message">Bericht</label><textarea id="d-bericht" name="bericht" rows="4" maxlength="3000" required aria-describedby="d-bericht-error"></textarea><p class="err" id="d-bericht-error"></p></div>
+    <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="failed wide" id="demo-error" role="alert" hidden></p>
+    <button type="submit" class="cta">Verstuur aanvraag</button>
+    <p class="small wide" id="demo-wait" role="status"></p>
+    <p class="small wide"><a href="https://www.enreach.com/nl-nl/privacy-statement" target="_blank" rel="noopener" data-i18n="privacy">Privacy Statement</a></p>
+  </form>
+  <div id="demo-done" hidden>
+    <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7.5"/></svg>
+    <h2 tabindex="-1" data-i18n="doneTitle">Je aanvraag is verstuurd</h2>
+    <p class="intro" id="demo-done-text"></p>
+    <button type="button" class="cta" data-close data-i18n="close">Sluiten</button>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Teksten per taal. Nederlands staat in de HTML zelf; de data-i18n-sleutels verwijzen hiernaar.
+var T = {
+ "nl": {
+  "offline": "De chat kan niet laden. Controleer je internetverbinding of adblocker.",
+  "pending": "Er staat al een bericht klaar in de chat. Verstuur dat eerst.",
+  "failed": "De vraag kon niet worden klaargezet. Typ hem zelf in de chat:"
+ },
+ "en": {
+  "title": "Enreach AI assistant",
+  "navQuestions": "Questions",
+  "navContact": "Contact",
+  "h1": "Ask your question, get an answer right away",
+  "pitch": "The Enreach AI assistant answers questions about our telephony, DialoX and AI solutions. Need a colleague? It arranges a callback or an appointment for you.",
+  "start": "Start chat",
+  "askTitle": "What can we help you with?",
+  "askIntro": "Click a question. The chat opens with your question ready to send.",
+  "topic1": "Products",
+  "topic2": "Help using our products",
+  "topic3": "Contact a colleague",
+  "q1": "What does Enreach do?",
+  "q2": "What can the Smart Receptionist do?",
+  "q3": "What is Shomi?",
+  "q4": "How do I set up my voicemail?",
+  "q5": "How do I connect WhatsApp to DialoX?",
+  "q6": "I can't log in to the app",
+  "q7": "Can someone call me back about an invoice?",
+  "q8": "I'd like to schedule a demo",
+  "q9": "Can I continue on WhatsApp?",
+  "reachTitle": "One assistant, three ways to reach it",
+  "chatInfo": "Here on the website, also outside office hours.",
+  "waInfo": "Handy if you want to send a photo or document.",
+  "phone": "Phone",
+  "phoneInfo": "You speak to the assistant straight away.",
+  "note": "If you ask for a callback or an appointment in the chat, your request goes straight to our team. On weekdays between 09:00 and 17:00 (Dutch time) you can also speak to a colleague right away.",
+  "restart": "Start a new conversation",
+  "privacy": "Privacy Statement",
+  "close": "Close",
+  "offline": "The chat can't load. Check your internet connection or ad blocker.",
+  "pending": "There is already a message waiting in the chat. Send that one first.",
+  "failed": "The question couldn't be prepared. Type it in the chat yourself:",
+  "homeText": "Get an answer right away. Our AI assistant is happy to help.",
+  "homeCta": "Contact us",
+  "homeVia": "Or continue via:",
+  "powered": "Powered by Enreach",
+  "examples": "Examples",
+  "v1Text": "A menu bot gets stuck. The AI Agent finds the right team itself and arranges the callback note.",
+  "v2Text": "Even after closing time, a request reaches the right team.",
+  "v3Text": "The customer switches channel and doesn't have to explain anything twice.",
+  "waAction": "Send a message",
+  "phoneAction": "Call us",
+  "prev": "Previous example",
+  "next": "Next example",
+  "top": "Enreach, back to top",
+  "demo": "Schedule a demo",
+  "demoIntro": "Leave your details and we will contact you to pick a time. All fields are required.",
+  "first": "First name",
+  "last": "Last name",
+  "company": "Company name",
+  "tel": "Phone number",
+  "mail": "Email address",
+  "message": "Message",
+  "doneTitle": "Your request has been sent",
+  "province": "Province",
+  "chooseProvince": "Choose a province"
+ },
+ "es": {
+  "title": "Asistente de IA de Enreach",
+  "navQuestions": "Preguntas",
+  "navContact": "Contacto",
+  "h1": "Haz tu pregunta y recibe respuesta al momento",
+  "pitch": "El asistente de IA de Enreach responde preguntas sobre nuestra telefonía, DialoX y las soluciones de IA. ¿Necesitas a un compañero? Te gestiona una llamada o una cita.",
+  "start": "Iniciar chat",
+  "askTitle": "¿En qué podemos ayudarte?",
+  "askIntro": "Haz clic en una pregunta. El chat se abre con la pregunta lista para enviar.",
+  "topic1": "Productos",
+  "topic2": "Ayuda con el uso",
+  "topic3": "Contacto con un compañero",
+  "q1": "¿Qué hace Enreach?",
+  "q2": "¿Qué puede hacer Smart Receptionist?",
+  "q3": "¿Qué es Shomi?",
+  "q4": "¿Cómo configuro mi buzón de voz?",
+  "q5": "¿Cómo conecto WhatsApp con DialoX?",
+  "q6": "No puedo iniciar sesión en la aplicación",
+  "q7": "¿Puede llamarme alguien por una factura?",
+  "q8": "Me gustaría programar una demo",
+  "q9": "¿Puedo continuar por WhatsApp?",
+  "reachTitle": "El mismo asistente, de tres maneras",
+  "chatInfo": "Aquí en la web, también fuera del horario de oficina.",
+  "waInfo": "Práctico si quieres enviar una foto o un documento.",
+  "phone": "Teléfono",
+  "phoneInfo": "Hablas directamente con el asistente.",
+  "note": "Si pides en el chat una llamada o una cita, tu solicitud llega directamente a nuestro equipo. Los días laborables entre las 09:00 y las 17:00 (hora neerlandesa) también puedes hablar enseguida con un compañero.",
+  "restart": "Empezar una nueva conversación",
+  "privacy": "Declaración de privacidad",
+  "close": "Cerrar",
+  "offline": "No se puede cargar el chat. Comprueba tu conexión a internet o tu bloqueador de anuncios.",
+  "pending": "Ya hay un mensaje preparado en el chat. Envíalo primero.",
+  "failed": "No se pudo preparar la pregunta. Escríbela tú en el chat:",
+  "homeText": "Respuesta inmediata a tu pregunta. Nuestro asistente de IA te ayuda con gusto.",
+  "homeCta": "Contacta con nosotros",
+  "homeVia": "O continúa por:",
+  "powered": "Con tecnología de Enreach",
+  "examples": "Ejemplos",
+  "v1Text": "Un bot de menú se atasca. El Agente de IA reconoce el departamento adecuado y prepara la nota de llamada.",
+  "v2Text": "También fuera de horario, la solicitud llega al equipo adecuado.",
+  "v3Text": "El cliente cambia de canal y no tiene que volver a explicar nada.",
+  "waAction": "Envía un mensaje",
+  "phoneAction": "Llámanos",
+  "prev": "Ejemplo anterior",
+  "next": "Ejemplo siguiente",
+  "top": "Enreach, volver arriba",
+  "demo": "Solicita una demo",
+  "demoIntro": "Déjanos tus datos y nos pondremos en contacto contigo para elegir un momento. Todos los campos son obligatorios.",
+  "first": "Nombre",
+  "last": "Apellidos",
+  "company": "Nombre de la empresa",
+  "tel": "Número de teléfono",
+  "mail": "Correo electrónico",
+  "message": "Mensaje",
+  "doneTitle": "Tu solicitud se ha enviado",
+  "province": "Provincia",
+  "chooseProvince": "Elige una provincia"
+ },
+ "de": {
+  "title": "Enreach KI-Assistent",
+  "navQuestions": "Fragen",
+  "navContact": "Kontakt",
+  "h1": "Stellen Sie Ihre Frage, erhalten Sie sofort Antwort",
+  "pitch": "Der KI-Assistent von Enreach beantwortet Fragen zu unserer Telefonie, DialoX und KI-Lösungen. Sie möchten mit jemandem aus dem Team sprechen? Er veranlasst einen Rückruf oder Termin.",
+  "start": "Chat starten",
+  "askTitle": "Wobei können wir helfen?",
+  "askIntro": "Klicken Sie auf eine Frage. Der Chat öffnet sich und die Frage steht für Sie bereit.",
+  "topic1": "Produkte",
+  "topic2": "Hilfe bei der Nutzung",
+  "topic3": "Kontakt zum Team",
+  "q1": "Was macht Enreach?",
+  "q2": "Was kann der Smart Receptionist?",
+  "q3": "Was ist Shomi?",
+  "q4": "Wie richte ich meine Voicemail ein?",
+  "q5": "Wie verbinde ich WhatsApp mit DialoX?",
+  "q6": "Ich kann mich nicht in der App anmelden",
+  "q7": "Kann mich jemand wegen einer Rechnung zurückrufen?",
+  "q8": "Ich möchte gerne eine Demo vereinbaren",
+  "q9": "Kann ich über WhatsApp weitermachen?",
+  "reachTitle": "Ein Assistent, drei Wege",
+  "chatInfo": "Hier auf der Website, auch außerhalb der Bürozeiten.",
+  "waInfo": "Praktisch, wenn Sie ein Foto oder Dokument senden möchten.",
+  "phone": "Telefon",
+  "phoneInfo": "Sie sprechen direkt mit dem Assistenten.",
+  "note": "Wenn Sie im Chat um einen Rückruf oder Termin bitten, geht Ihre Anfrage direkt an unser Team. Werktags zwischen 09:00 und 17:00 Uhr (niederländische Zeit) können Sie auch sofort mit jemandem aus dem Team sprechen.",
+  "restart": "Neues Gespräch beginnen",
+  "privacy": "Datenschutzerklärung",
+  "close": "Schließen",
+  "offline": "Der Chat kann nicht geladen werden. Prüfen Sie Ihre Internetverbindung oder Ihren Werbeblocker.",
+  "pending": "Im Chat steht bereits eine Nachricht bereit. Senden Sie diese zuerst.",
+  "failed": "Die Frage konnte nicht vorbereitet werden. Geben Sie sie selbst im Chat ein:",
+  "homeText": "Sofort Antwort auf Ihre Frage. Unser KI-Assistent hilft Ihnen gerne weiter.",
+  "homeCta": "Kontaktieren Sie uns",
+  "homeVia": "Oder weiter über:",
+  "powered": "Bereitgestellt von Enreach",
+  "examples": "Beispiele",
+  "v1Text": "Ein Menü-Bot bleibt stecken. Der KI-Agent erkennt selbst die richtige Abteilung und erstellt die Rückrufnotiz.",
+  "v2Text": "Auch nach Geschäftsschluss erreicht eine Anfrage das richtige Team.",
+  "v3Text": "Der Kunde wechselt den Kanal und muss nichts noch einmal erklären.",
+  "waAction": "Nachricht senden",
+  "phoneAction": "Rufen Sie uns an",
+  "prev": "Vorheriges Beispiel",
+  "next": "Nächstes Beispiel",
+  "top": "Enreach, nach oben",
+  "demo": "Demo vereinbaren",
+  "demoIntro": "Hinterlassen Sie Ihre Daten. Wir melden uns, um einen Termin zu finden. Alle Felder sind Pflichtfelder.",
+  "first": "Vorname",
+  "last": "Nachname",
+  "company": "Firmenname",
+  "tel": "Telefonnummer",
+  "mail": "E-Mail-Adresse",
+  "message": "Nachricht",
+  "doneTitle": "Ihre Anfrage wurde gesendet",
+  "province": "Provinz",
+  "chooseProvince": "Provinz wählen"
+ },
+ "fr": {
+  "title": "Assistant IA d'Enreach",
+  "navQuestions": "Questions",
+  "navContact": "Contact",
+  "h1": "Posez votre question, obtenez une réponse immédiate",
+  "pitch": "L'assistant IA d'Enreach répond aux questions sur notre téléphonie, DialoX et nos solutions d'IA. Besoin d'un collègue ? Il organise un rappel ou un rendez-vous.",
+  "start": "Démarrer le chat",
+  "askTitle": "Comment pouvons-nous vous aider ?",
+  "askIntro": "Cliquez sur une question. Le chat s'ouvre et la question est prête à être envoyée.",
+  "topic1": "Produits",
+  "topic2": "Aide à l'utilisation",
+  "topic3": "Contact avec un collègue",
+  "q1": "Que fait Enreach ?",
+  "q2": "Que peut faire le Smart Receptionist ?",
+  "q3": "Qu'est-ce que Shomi ?",
+  "q4": "Comment configurer ma messagerie vocale ?",
+  "q5": "Comment connecter WhatsApp à DialoX ?",
+  "q6": "Je n'arrive pas à me connecter à l'application",
+  "q7": "Quelqu'un peut-il me rappeler au sujet d'une facture ?",
+  "q8": "Je souhaite planifier une démo",
+  "q9": "Puis-je continuer sur WhatsApp ?",
+  "reachTitle": "Le même assistant, trois façons de le joindre",
+  "chatInfo": "Ici sur le site, même en dehors des heures de bureau.",
+  "waInfo": "Pratique pour envoyer une photo ou un document.",
+  "phone": "Téléphone",
+  "phoneInfo": "Vous parlez directement à l'assistant.",
+  "note": "Si vous demandez un rappel ou un rendez-vous dans le chat, votre demande arrive directement à notre équipe. Les jours ouvrés entre 09h00 et 17h00 (heure des Pays-Bas), vous pouvez aussi parler tout de suite à un collègue.",
+  "restart": "Commencer une nouvelle conversation",
+  "privacy": "Déclaration de confidentialité",
+  "close": "Fermer",
+  "offline": "Le chat ne peut pas se charger. Vérifiez votre connexion internet ou votre bloqueur de publicités.",
+  "pending": "Un message attend déjà dans le chat. Envoyez-le d'abord.",
+  "failed": "La question n'a pas pu être préparée. Saisissez-la vous-même dans le chat :",
+  "homeText": "Une réponse immédiate à votre question. Notre assistant IA vous aide volontiers.",
+  "homeCta": "Contactez-nous",
+  "homeVia": "Ou continuez via :",
+  "powered": "Propulsé par Enreach",
+  "examples": "Exemples",
+  "v1Text": "Un bot à menu se bloque. L'Agent IA identifie lui-même le bon service et crée la note de rappel.",
+  "v2Text": "Même après la fermeture, la demande arrive à la bonne équipe.",
+  "v3Text": "Le client change de canal sans devoir tout réexpliquer.",
+  "waAction": "Envoyez un message",
+  "phoneAction": "Appelez-nous",
+  "prev": "Exemple précédent",
+  "next": "Exemple suivant",
+  "top": "Enreach, haut de page",
+  "demo": "Planifier une démo",
+  "demoIntro": "Laissez vos coordonnées, nous vous contacterons pour choisir un créneau. Tous les champs sont obligatoires.",
+  "first": "Prénom",
+  "last": "Nom",
+  "company": "Nom de l'entreprise",
+  "tel": "Numéro de téléphone",
+  "mail": "Adresse e-mail",
+  "message": "Message",
+  "doneTitle": "Votre demande a été envoyée",
+  "province": "Province",
+  "chooseProvince": "Choisissez une province"
+ }
+};
+// De taalkeuze is weggehaald: de site is altijd Nederlands. De andere talen in T zijn bewaard voor later.
+var LANG = "nl";
+document.documentElement.lang = LANG;
+document.querySelectorAll("[data-i18n]").forEach(function (el) {
+  var text = T[LANG][el.dataset.i18n];
+  if (text) { el.textContent = text; el.hidden = false; }
+});
+document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
+  var label = T[LANG][el.dataset.i18nLabel];
+  if (label) el.setAttribute("aria-label", label);
+});
+
+// De widget kiest zijn knopteksten op basis van de browsertaal; laat die de gekozen taal volgen.
+try { Object.defineProperty(navigator, "language", { configurable: true, get: function () { return LANG; } }); } catch (e) { /* widget valt terug op browsertaal */ }
+
+var BOT_ID = "8284ebd8-ea38-4245-9b54-71228e902599";
+
+// Het startscherm van de chat staat in DialoX alleen in het Nederlands. Zodra de widget zijn gegevens
+// ophaalt, zetten we daar dezelfde naam (AI Agent) neer als op de pagina, en voor andere talen de vertaling.
+// Lukt dat niet, dan blijft de tekst uit DialoX staan.
+(function () {
+  var original = window.fetch;
+  window.fetch = function (input) {
+    var url = typeof input === "string" ? input : input.url || String(input);
+    var result = original.apply(this, arguments);
+    if (url.indexOf("/api/bot/" + BOT_ID) < 0) return result;
+    return result.then(function (response) {
+      return response.clone().json().then(function (bot) {
+        var t = T[LANG];
+        if (LANG === "nl") bot.widget.home.description = bot.widget.home.description.replace(/AI-(assistent|agent)/gi, "AI Agent");
+        else {
+        Object.assign(bot.widget.home, { description: t.homeText, conversation_cta: t.homeCta, or_contact_via: t.homeVia });
+        bot.widget.powered_by.text = t.powered;
+        bot.ui_labels = Object.assign({}, bot.ui_labels, { new_conversation: t.start });
+        }
+        return new Response(JSON.stringify(bot), { status: response.status, headers: { "content-type": "application/json" } });
+      }).catch(function () { return response; });
+    });
+  };
+})();
+
+// Officiële DialoX-widget (developer.dialox.ai/channel/web_widget)
+(function () {
+  var el = document.createElement("script");
+  el.setAttribute("src", "https://bsqd.me/js/widget.js");
+  el.setAttribute("data-botsquad", JSON.stringify({ botId: BOT_ID, locale: LANG }));
+  el.onerror = function () { toast(T[LANG].offline); };
+  document.body.appendChild(el);
+})();
+
+var toastEl = document.querySelector(".toast"), toastTimer;
+function toast(text) {
+  toastEl.textContent = text;
+  toastEl.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 6000);
+}
+function whenReady(fn) {
+  if (window.BotSqd) return fn(window.BotSqd);
+  window.addEventListener("botsqd-widget:ready", function () { fn(window.BotSqd); }, { once: true });
+}
+document.querySelectorAll("[data-open]").forEach(function (b) {
+  b.addEventListener("click", function () { whenReady(function (w) { w.openChat(); }); });
+});
+// Zet een voorbeeldvraag klaar in het invoerveld. De bezoeker verstuurt hem zelf.
+var samples = Array.from(document.querySelectorAll(".q")).map(function (b) { return b.textContent; });
+var job = 0;
+function inWidget(selector) {
+  var frames = document.querySelectorAll("iframe");
+  for (var i = 0; i < frames.length; i++) {
+    try {
+      var el = frames[i].contentDocument.querySelector(selector);
+      if (el) return el;
+    } catch (e) { /* frame van een ander domein */ }
+  }
+  return null;
+}
+function prepare(question) {
+  var mine = ++job, started = false, deadline = Date.now() + 12000;
+  whenReady(function (w) {
+    w.openChat();
+    (function attempt() {
+      if (mine !== job) return;
+      var field = inWidget("textarea");
+      if (field) {
+        if (field.value && samples.indexOf(field.value) < 0) {
+          field.focus();
+          return toast(T[LANG].pending);
+        }
+        var proto = field.ownerDocument.defaultView.HTMLTextAreaElement.prototype;
+        Object.getOwnPropertyDescriptor(proto, "value").set.call(field, question);
+        field.dispatchEvent(new field.ownerDocument.defaultView.Event("input", { bubbles: true }));
+        return field.focus();
+      }
+      var start = !started && inWidget(".large-btn.primary");
+      if (start) { started = true; start.click(); }
+      if (Date.now() < deadline) return setTimeout(attempt, 200);
+      toast(T[LANG].failed + " " + question);
+    })();
+  });
+}
+document.querySelectorAll(".q").forEach(function (b) {
+  b.addEventListener("click", function () { prepare(b.textContent); });
+});
+
+document.querySelectorAll("[data-ask]").forEach(function (b) {
+  b.addEventListener("click", function () { prepare(b.dataset.ask); });
+});
+// Gesprek in de kop: speelt één keer af en blijft dan staan. Zonder animaties staat het er meteen.
+(function () {
+  var talk = document.querySelector(".talk");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  talk.classList.add("play");
+  Array.from(talk.children).forEach(function (p, i) { setTimeout(function () { p.classList.add("on"); }, [500, 2000, 4600, 6000][i]); });
+})();
+
+// Nieuwe bezoeker: wis wat de widget in deze browser bewaart.
+function reset() {
+  [localStorage, sessionStorage].forEach(function (store) {
+    Object.keys(store).forEach(function (k) { if (/bots(qd|quad)/i.test(k)) store.removeItem(k); });
+  });
+  document.cookie.split(";").forEach(function (c) {
+    var name = c.split("=")[0].trim();
+    if (/bots(qd|quad)/i.test(name)) document.cookie = name + "=; path=/; max-age=0";
+  });
+  scrollTo(0, 0);
+  location.reload();
+}
+document.querySelectorAll("[data-reset]").forEach(function (b) { b.addEventListener("click", reset); });
+
+// Mobiel menu: openen met de knop, sluiten na een keuze, met Escape of door ernaast te klikken.
+var menu = document.getElementById("hoofdmenu"), menuBtn = document.querySelector(".menu-btn");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+}
+menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", function (e) { if (!e.target.closest(".bar")) setMenu(false); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+});
+matchMedia("(min-width: 761px)").addEventListener("change", function () { setMenu(false); });
+
+// Menu zweeft mee zodra je scrollt en valt bovenaan terug in de kop.
+var topbar = document.querySelector(".topbar");
+function float() { topbar.classList.toggle("floating", window.scrollY > 24); }
+window.addEventListener("scroll", float, { passive: true });
+float();
+
+</script>
+<script src="/voorbeelden.js?v=7"></script>
+<script src="/demo.js?v=4"></script>
+</body>
+</html>
